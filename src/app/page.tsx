@@ -123,7 +123,7 @@ export default function Home() {
             >
               <div className="inline-flex items-center space-x-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium">
                 <Star className="w-4 h-4 fill-current" />
-                <span>Trusted by 10,000+ restaurants worldwide</span>
+                <span>Trusted by 50+ restaurants worldwide</span>
               </div>
             </motion.div>
 
@@ -268,8 +268,8 @@ export default function Home() {
             className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center"
           >
             {[
-              { number: "10K+", label: "Restaurants Served" },
-              { number: "1M+", label: "QR Codes Generated" },
+              { number: "50++", label: "Restaurants Served" },
+              { number: "500+", label: "QR Codes Generated" },
               { number: "99.9%", label: "Uptime Guarantee" }
             ].map((stat, index) => (
               <motion.div
@@ -330,7 +330,7 @@ export default function Home() {
               <span className="text-xl font-bold">QuickBiteQR</span>
             </div>
             <div className="text-slate-400">
-              © 2024 QuickBiteQR. All rights reserved.
+              © 2025 QuickBiteQR. All rights reserved.
             </div>
           </div>
         </div>
