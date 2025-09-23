@@ -615,8 +615,8 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Sticky Owner Toolbar */}
-          <div className="sticky top-16 sm:top-20 z-40 mb-8">
+          {/* Owner Toolbar */}
+          <div className="mb-8">
             <div className="bg-white/80 backdrop-blur-md border border-slate-200 rounded-2xl shadow-sm p-3 sm:p-4 flex flex-wrap gap-2 sm:gap-3 justify-center">
               <Link href="/login?next=%2Fdashboard%2Ftables" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 transition-colors">
                 <QrCode className="w-4 h-4" /> Generate QR
