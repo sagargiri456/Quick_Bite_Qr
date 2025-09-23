@@ -3,7 +3,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { QrCode, Smartphone, Clock, Users, ArrowRight, Star, CheckCircle2, ShieldCheck, Lock, Zap, Server, Building2, Utensils, ChevronRight, Award, Sparkles, Menu, X } from "lucide-react";
+import { QrCode, Smartphone, Clock, Users, ArrowRight, Star, CheckCircle2, ShieldCheck, Lock, Zap, Server, Building2, Utensils, ChevronRight, Award, Sparkles, Menu, X, BarChart3, CreditCard, UserPlus, ClipboardList, Settings, LayoutDashboard, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
@@ -134,6 +134,16 @@ export default function Home() {
                 Features
               </Link>
               <Link 
+                href="#owners" 
+                className={`text-sm font-medium transition-colors duration-200 ${
+                  activeSection === 'owners' 
+                    ? 'text-blue-600 border-b-2 border-blue-600 pb-1' 
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Owners
+              </Link>
+              <Link 
                 href="#menu" 
                 className={`text-sm font-medium transition-colors duration-200 ${
                   activeSection === 'menu' 
@@ -218,6 +228,17 @@ export default function Home() {
                   }`}
                 >
                   Features
+                </Link>
+                <Link 
+                  href="#owners" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors duration-200 ${
+                    activeSection === 'owners' 
+                      ? 'text-blue-600 bg-blue-50' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  }`}
+                >
+                  Owners
                 </Link>
                 <Link 
                   href="#menu" 
@@ -324,8 +345,8 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start items-center"
               >
-                <Link 
-                  href="/signup" 
+              <Link 
+                href="/login?next=%2Fdashboard" 
                   className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-3 sm:px-8 sm:py-4 rounded-xl text-base sm:text-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 w-full sm:w-auto text-center"
                 >
                   Start Free Trial
@@ -407,6 +428,322 @@ export default function Home() {
               <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full opacity-20 blur-xl"></div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Step-by-step for Restaurant Owners */}
+      <section id="how-it-works-owner" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12 sm:mb-16"
+          >
+            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-emerald-50 to-green-50 text-emerald-700 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium border border-emerald-100 shadow-sm mb-3 sm:mb-4">
+              <ClipboardList className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span>How to use QuickBiteQR</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">
+              From Setup to Orders in <span className="bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent">5 Simple Steps</span>
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto px-2 sm:px-0">
+              A clear path for restaurant owners — what to do, where to click, and what happens next.
+            </p>
+          </motion.div>
+
+          <motion.ol
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8"
+          >
+            {[
+              {
+                step: 1,
+                title: 'Create your account',
+                desc: 'Sign up with your email and basic restaurant details. It takes less than a minute.',
+                icon: <UserPlus className="w-6 h-6" />,
+                action: 'Go to Sign up',
+                href: '/signup'
+              },
+              {
+                step: 2,
+                title: 'Add menu & items',
+                desc: 'Create categories, add items, prices, images and availability from the dashboard.',
+                icon: <Utensils className="w-6 h-6" />,
+                action: 'Open Dashboard',
+                href: '/dashboard/menu'
+              },
+              {
+                step: 3,
+                title: 'Generate QR codes',
+                desc: 'Create unlimited QRs (no table limit) and print. Place one on each table or zone.',
+                icon: <QrCode className="w-6 h-6" />,
+                action: 'Generate QR',
+                href: '/dashboard/tables'
+              },
+              {
+                step: 4,
+                title: 'Start taking orders',
+                desc: 'Guests scan, browse, and place orders from their phone. Orders appear live to staff.',
+                icon: <Smartphone className="w-6 h-6" />,
+                action: 'View Live Orders',
+                href: '/dashboard/orders'
+              },
+              {
+                step: 5,
+                title: 'Track revenue & insights',
+                desc: 'Monitor total revenue, popular items, and peak hours in the analytics dashboard.',
+                icon: <BarChart3 className="w-6 h-6" />,
+                action: 'See Analytics',
+                href: '/dashboard'
+              },
+            ].map((s, i) => (
+              <motion.li
+                key={i}
+                variants={fadeInUp}
+                className="relative bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all duration-300 p-5 sm:p-6 lg:p-8 flex flex-col"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-emerald-100 to-green-100 text-emerald-700 flex items-center justify-center">
+                    {s.icon}
+                  </div>
+                  <div className="text-sm font-semibold text-emerald-700">Step {s.step}</div>
+                </div>
+                <h3 className="text-lg sm:text-xl font-semibold text-slate-900 mb-2">{s.title}</h3>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed flex-1">{s.desc}</p>
+                <div className="mt-4">
+              <Link href={`/login?next=${encodeURIComponent(s.href)}`} className="inline-flex items-center text-emerald-700 hover:text-emerald-800 text-sm font-semibold">
+                    {s.action}
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </Link>
+                </div>
+                {/* Where you'll go / what you'll use */}
+                <div className="mt-3 bg-emerald-50 border border-emerald-100 rounded-lg p-3">
+                  <div className="text-[11px] sm:text-xs text-emerald-800 font-semibold mb-1">You will be taken to</div>
+                  <div className="text-xs sm:text-sm text-emerald-900 font-medium">
+                    {s.step === 1 && 'Dashboard › Onboarding'}
+                    {s.step === 2 && 'Dashboard › Menu'}
+                    {s.step === 3 && 'Dashboard › Tables'}
+                    {s.step === 4 && 'Dashboard › Orders'}
+                    {s.step === 5 && 'Dashboard › Analytics'}
+                  </div>
+                  <div className="text-[11px] sm:text-xs text-emerald-700 mt-1">
+                    {s.step === 1 && 'Create account, then land in Dashboard overview.'}
+                    {s.step === 2 && 'Create categories, items, prices, availability.'}
+                    {s.step === 3 && 'Add tables and generate printable QR codes.'}
+                    {s.step === 4 && 'See live orders and manage their statuses.'}
+                    {s.step === 5 && 'View revenue, top items, and peak hours.'}
+                  </div>
+                </div>
+              </motion.li>
+            ))}
+          </motion.ol>
+
+          {/* Visual map of where things live */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {[
+              { icon: <LayoutDashboard className="w-5 h-5" />, head: 'Dashboard', text: 'Live orders, revenue, analytics and quick actions — everything in one place.' },
+              { icon: <Settings className="w-5 h-5" />, head: 'Menu & Settings', text: 'Add items, edit prices, toggle availability, and customize flows (prepaid/Pay on Table).' },
+              { icon: <MapPin className="w-5 h-5" />, head: 'Tables & QRs', text: 'Create unlimited tables, generate QRs and print. Place on tables or counters to start.' },
+            ].map((b, i) => (
+              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div className="flex items-center gap-2 text-slate-800 font-semibold mb-1.5">
+                  {b.icon}
+                  <span>{b.head}</span>
+                </div>
+                <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed">{b.text}</p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* For Restaurant Owners */}
+      <section id="owners" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white relative">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12 sm:mb-16"
+          >
+            <div className="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-50 to-indigo-50 text-indigo-700 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium border border-indigo-100 shadow-sm mb-3 sm:mb-4">
+              <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-indigo-500" />
+              <span>Built for Restaurant Owners</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">
+              Grow Faster with <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">QuickBiteQR</span>
+            </h2>
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto px-2 sm:px-0">
+              Create unlimited QR menus, take orders from tables, and manage everything from a powerful dashboard.
+            </p>
+          </motion.div>
+
+          {/* Outcomes KPI band */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mb-8 sm:mb-10"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              {[
+                { k: 'Faster Table Turns', v: '40%', note: 'average improvement' },
+                { k: 'Higher Order Value', v: '+25%', note: 'vs. paper menus' },
+                { k: 'Paper & Print Cost', v: '₹0', note: 'go fully digital' },
+              ].map((m, i) => (
+                <div key={i} className="bg-gradient-to-r from-slate-50 to-white border border-slate-200 rounded-xl p-4 sm:p-5 flex items-center justify-between">
+                  <div className="text-sm sm:text-base font-semibold text-slate-800">{m.k}</div>
+                  <div className="text-right">
+                    <div className="text-xl sm:text-2xl font-bold text-slate-900">{m.v}</div>
+                    <div className="text-[11px] sm:text-xs text-slate-500">{m.note}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Sticky Owner Toolbar */}
+          <div className="sticky top-16 sm:top-20 z-40 mb-8">
+            <div className="bg-white/80 backdrop-blur-md border border-slate-200 rounded-2xl shadow-sm p-3 sm:p-4 flex flex-wrap gap-2 sm:gap-3 justify-center">
+              <Link href="/login?next=%2Fdashboard%2Ftables" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 transition-colors">
+                <QrCode className="w-4 h-4" /> Generate QR
+              </Link>
+              <Link href="/login?next=%2Fdashboard%2Fmenu" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 transition-colors">
+                <Utensils className="w-4 h-4" /> Add Items
+              </Link>
+              <Link href="/login?next=%2Fdashboard%2Forders" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-900 transition-colors">
+                <ClipboardList className="w-4 h-4" /> View Orders
+              </Link>
+              <Link href="/login?next=%2Fdashboard" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 transition-colors">
+                <LayoutDashboard className="w-4 h-4" /> Open Dashboard
+              </Link>
+            </div>
+            {/* Where these buttons go */}
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              {[ 
+                { label: 'Generate QR', path: 'Dashboard › Tables', note: 'Create unlimited tables & print QRs' },
+                { label: 'Add Items', path: 'Dashboard › Menu', note: 'Add/edit items, prices, photos' },
+                { label: 'View Orders', path: 'Dashboard › Orders', note: 'See live orders & statuses' },
+                { label: 'Open Dashboard', path: 'Dashboard', note: 'Revenue, analytics, quick actions' },
+              ].map((i, idx) => (
+                <div key={idx} className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs sm:text-sm">
+                  <div className="font-semibold text-slate-800">{i.path}</div>
+                  <div className="text-slate-600">{i.note}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <motion.div
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
+          >
+            {[ 
+              {
+                title: 'Unlimited QR Codes (No Table Limit)',
+                desc: 'Generate unique QR codes for every table or zone without any limit. Print, place, and start taking orders instantly.',
+                icon: <QrCode className="w-6 h-6" />,
+              },
+              {
+                title: 'Take Orders from Table',
+                desc: 'Guests scan and order right from their table. Orders appear live in your dashboard so staff can prepare faster.',
+                icon: <Users className="w-6 h-6" />,
+              },
+              {
+                title: 'Realtime Dashboard & Revenue',
+                desc: 'Track total revenue, live orders, best sellers, and peak hours with a beautiful, real‑time dashboard.',
+                icon: <BarChart3 className="w-6 h-6" />,
+              },
+              {
+                title: 'Easy Menu Management',
+                desc: 'Add, edit, and hide items in seconds. Manage photos, prices, and availability without disrupting service.',
+                icon: <Utensils className="w-6 h-6" />,
+              },
+              {
+                title: 'Prepaid or Pay on Table',
+                desc: 'Offer prepaid checkout or let customers pay at the table. Flexible flows to match your operations.',
+                icon: <CreditCard className="w-6 h-6" />,
+              },
+              {
+                title: 'Insights & Analytics',
+                desc: 'Understand what sells, when it sells, and who orders it. Make decisions backed by clear data.',
+                icon: <Sparkles className="w-6 h-6" />,
+              },
+            ].map((f, i) => (
+              <motion.div
+                key={i}
+                variants={fadeInUp}
+                whileHover={{ y: -4, scale: 1.01 }}
+                className="bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-lg transition-all duration-300 p-5 sm:p-6 lg:p-8"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2.5 rounded-xl bg-gradient-to-r from-slate-50 to-slate-100 text-slate-700">
+                    {f.icon}
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-semibold text-slate-900">{f.title}</h3>
+                </div>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  {f.desc}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* Before vs QuickBiteQR Storyboard */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-10 sm:mt-14"
+          >
+            <div className="text-center mb-6 sm:mb-8">
+              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">Old Way vs QuickBiteQR</h3>
+              <p className="text-slate-600 text-sm sm:text-base mt-2">See how operations improve at a glance</p>
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+                <div className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-100 mb-4">Old Way</div>
+                <ul className="space-y-3 text-slate-700 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-rose-400"></span> Paper menus, reprints for every change</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-rose-400"></span> Manual order taking and entry errors</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-rose-400"></span> Guests waiting for staff to pay</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-rose-400"></span> No clear insights into revenue or peak hours</li>
+                </ul>
+              </div>
+              <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+                <div className="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100 mb-4">QuickBiteQR</div>
+                <ul className="space-y-3 text-slate-700 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live QR menus; update items and prices instantly</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Orders route to the dashboard in real-time</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Flexible payments: prepaid or pay-on-table</li>
+                  <li className="flex items-start gap-2"><span className="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Clear analytics: revenue, top items, peak hours</li>
+                </ul>
+                <div className="mt-5">
+                  <Link href="/login?next=%2Fdashboard" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700">
+                    Get Started
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -759,7 +1096,7 @@ export default function Home() {
 
                   {/* CTA Button */}
                   <Link
-                    href="/signup"
+                    href="/login?next=%2Fdashboard"
                     className={`w-full mt-auto block text-center py-4 px-6 rounded-xl font-semibold transition-all duration-200 transform group-hover:scale-105 ${
                       plan.ctaStyle === 'primary'
                         ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-lg hover:shadow-xl'
@@ -1205,7 +1542,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 
-                href="/signup" 
+                href="/login?next=%2Fdashboard" 
                 className="bg-white text-blue-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-slate-50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
               >
                 Start Free Trial
