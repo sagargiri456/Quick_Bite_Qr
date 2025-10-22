@@ -17,6 +17,7 @@ type InitialOrder = {
   eta?: number | null;
   createdAt: string;
   totalAmount: number;
+  tableNumber?: string | null;
   items?: OrderItem[];
 };
 
@@ -109,10 +110,16 @@ export default function StatusClient({
 
       {/* Top info card */}
       <div className="rounded-lg bg-white shadow p-6 mb-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-start">
           <div>
             <div className="text-sm text-muted-foreground">Tracking Code</div>
             <div className="font-semibold">{order.trackCode}</div>
+          </div>
+          <div>
+            <div className="text-sm text-muted-foreground">Table Number</div>
+            <div className="font-semibold">
+              {order.tableNumber ? `Table #${order.tableNumber}` : 'Not specified'}
+            </div>
           </div>
           <div>
             <div className="text-sm text-muted-foreground">Order Placed</div>
@@ -168,6 +175,10 @@ export default function StatusClient({
               <div>
                 <dt className="text-xs">Tracking code</dt>
                 <dd className="text-gray-700">{order.trackCode}</dd>
+              </div>
+              <div>
+                <dt className="text-xs">Table Number</dt>
+                <dd className="text-gray-700">{order.tableNumber ? `Table #${order.tableNumber}` : 'Not specified'}</dd>
               </div>
               <div>
                 <dt className="text-xs">Status</dt>
