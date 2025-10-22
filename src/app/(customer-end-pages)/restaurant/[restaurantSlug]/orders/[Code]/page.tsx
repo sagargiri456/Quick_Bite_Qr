@@ -14,10 +14,13 @@ export default async function OrderTrackPage({ params }: PageProps) {
 
   const supabase = await createServerClient();
 
-  // Fetch order by track_code
+  // Fetch order by track_code with table information
   const { data: order, error: orderError } = await supabase
     .from('orders')
-    .select('id, track_code, status, total_amount, estimated_time, created_at, restaurant_id')
+    .select(`
+      id, track_code, status, total_amount, estimated_time, created_at, restaurant_id,
+      tables!inner ( id, table_number )
+    `)
     .eq('track_code', orderCode)
     .single();
 
@@ -57,6 +60,7 @@ export default async function OrderTrackPage({ params }: PageProps) {
         eta: order.estimated_time,
         createdAt: order.created_at,
         totalAmount: order.total_amount,
+        tableNumber: order.tables?.[0]?.table_number || null,
         items: (orderItems ?? []) as unknown as { quantity: number; price: number; menu_item: string; menu_items: { name: string } | null }[],
       }}
       restaurant={{
