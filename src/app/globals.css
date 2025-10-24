@@ -96,6 +96,16 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  /* Offset anchored sections for fixed navbar (approx 6rem) */
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
 }
 
 @layer utilities {

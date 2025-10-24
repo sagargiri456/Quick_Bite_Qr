@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { loginWithEmail } from '@/lib/auth/login'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { motion } from 'framer-motion'
@@ -16,6 +16,8 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [isOffline, setIsOffline] = useState(false)
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const nextPath = searchParams?.get('next') || '/dashboard'
 
   useEffect(() => {
     const handleOnline = () => setIsOffline(false)
@@ -44,7 +46,7 @@ export default function LoginPage() {
       setError(error)
       setIsSubmitting(false)
     } else {
-      router.push('/dashboard')
+      router.push(nextPath)
     }
   }
 
