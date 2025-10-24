@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Mail, Send, CheckCircle2, AlertCircle, ArrowRight, Sparkles, User, MessageSquare, Phone, Clock } from "lucide-react";
+import { X, Mail, Send, CheckCircle2, AlertCircle, ArrowRight, Sparkles, User, MessageSquare } from "lucide-react";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -145,7 +145,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                         transition={{ delay: 0.4 }}
                         className="text-white/90 text-xs"
                       >
-                        We'll respond within 24 hours
+                        We&apos;ll respond within 24 hours
                       </motion.p>
                     </div>
                   </div>
@@ -178,7 +178,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                         Message Sent Successfully! 🎉
                       </p>
                       <p className="text-green-700 text-sm">
-                        Thank you for reaching out. We'll get back to you within 24 hours.
+                        Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                       </p>
                     </div>
                   </motion.div>

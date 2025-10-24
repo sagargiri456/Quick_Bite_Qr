@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, HelpCircle, Search, MessageSquare, BookOpen, Phone, Mail, Clock, ChevronRight, ExternalLink, CheckCircle2, AlertCircle, Star } from "lucide-react";
+import { X, HelpCircle, Search, MessageSquare, BookOpen, Phone, Mail, ChevronRight, CheckCircle2, AlertCircle, Star } from "lucide-react";
 
 interface HelpModalProps {
   isOpen: boolean;

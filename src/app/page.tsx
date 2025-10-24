@@ -3,7 +3,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { QrCode, Smartphone, Clock, Users, ArrowRight, Star, CheckCircle2, ShieldCheck, Zap, Server, Building2, Utensils, ChevronRight, Award, Sparkles, Menu, X, BarChart3, CreditCard, UserPlus, ClipboardList, Settings, LayoutDashboard, MapPin } from "lucide-react";
+import { QrCode, Smartphone, Clock, Users, ArrowRight, Star, CheckCircle2, ShieldCheck, Zap, Building2, Utensils, ChevronRight, Award, Sparkles, Menu, X, BarChart3, UserPlus, ClipboardList, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -1520,7 +1520,7 @@ export default function Home() {
                           {/* Quote Icon */}
                           <div className="absolute top-3 right-3 sm:top-4 sm:right-4 lg:top-6 lg:right-6 opacity-10">
                             <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full flex items-center justify-center">
-                              <span className="text-white text-lg sm:text-xl lg:text-2xl font-bold">"</span>
+                              <span className="text-white text-lg sm:text-xl lg:text-2xl font-bold">&ldquo;</span>
                             </div>
                           </div>
 
@@ -1533,7 +1533,7 @@ export default function Home() {
 
                           {/* Quote Text */}
                           <blockquote className="text-slate-700 text-sm sm:text-base lg:text-lg leading-relaxed mb-4 sm:mb-6 lg:mb-8 relative z-10 pr-2">
-                            "{t.quote}"
+                            &ldquo;{t.quote}&rdquo;
                           </blockquote>
 
                           {/* Customer Info */}
@@ -1637,7 +1637,7 @@ export default function Home() {
               Frequently Asked <span className="bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">Questions</span>
             </h2>
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto px-2 sm:px-0">
-              Everything you need to know about QuickBiteQR. Can't find what you're looking for? 
+              Everything you need to know about QuickBiteQR. Can&apos;t find what you&apos;re looking for? 
               <Link href="/contact" className="text-purple-600 hover:text-purple-700 font-medium ml-1">
                 Contact our support team
               </Link>
@@ -1737,7 +1737,7 @@ export default function Home() {
               </h3>
               <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
                 Our support team is here to help you get the most out of QuickBiteQR. 
-                Get in touch and we'll respond within 24 hours.
+                Get in touch and we&apos;ll respond within 24 hours.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
