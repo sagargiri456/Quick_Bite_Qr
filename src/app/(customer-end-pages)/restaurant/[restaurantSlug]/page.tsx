@@ -19,6 +19,13 @@ export default async function RestaurantLandingPage({ params }: { params: Promis
         <p className="text-gray-600 text-base sm:text-lg mb-6 sm:mb-8">
           To view the menu and place an order, please scan the QR code located at your table.
         </p>
+        {!restaurant && (
+          <div className="bg-yellow-50 p-3 sm:p-4 rounded-lg mb-4">
+            <p className="font-semibold text-yellow-800 text-sm sm:text-base">
+              Restaurant not found or not configured yet.
+            </p>
+          </div>
+        )}
         <div className="bg-blue-50 p-3 sm:p-4 rounded-lg">
           <p className="font-semibold text-blue-800 text-sm sm:text-base">
             Looking for the dashboard?
