@@ -1,9 +1,9 @@
-import { createServerClient } from "@/lib/supabase/server";
+import { supabase } from "@/lib/supabase/client";
 import { MenuItem } from "@/types/menu";
 import { Restaurant } from "@/types/restaurant";
 
 /**
- * Fetch basic restaurant details by slug
+ * Fetch basic restaurant details by slug (client-side)
  */
 export async function getRestaurantBySlug(
   slug: string
@@ -16,7 +16,6 @@ export async function getRestaurantBySlug(
   }
 
   try {
-    const supabase = await createServerClient();
     const { data, error } = await supabase
       .from("restaurants")
       .select("id, restaurant_name, slug")
@@ -37,7 +36,7 @@ export async function getRestaurantBySlug(
 }
 
 /**
- * Get all details for the cart and page header.
+ * Get all details for the cart and page header (client-side).
  */
 export async function getRestaurantDetails(slug: string): Promise<Restaurant | null> {
     // Check if Supabase environment variables are available
@@ -47,7 +46,6 @@ export async function getRestaurantDetails(slug: string): Promise<Restaurant | n
     }
 
     try {
-        const supabase = await createServerClient();
         const { data, error } = await supabase
             .from('restaurants')
             .select('*') // Select all details
@@ -68,7 +66,7 @@ export async function getRestaurantDetails(slug: string): Promise<Restaurant | n
 
 
 /**
- * Fetch available menu items for a restaurant by slug
+ * Fetch available menu items for a restaurant by slug (client-side)
  */
 export async function getPublicMenuItems(slug: string): Promise<MenuItem[]> {
   const restaurant = await getRestaurantBySlug(slug);
@@ -81,7 +79,6 @@ export async function getPublicMenuItems(slug: string): Promise<MenuItem[]> {
   }
 
   try {
-    const supabase = await createServerClient();
     const { data, error } = await supabase
       .from("menu_items")
       .select("*")

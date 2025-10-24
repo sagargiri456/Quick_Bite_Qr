@@ -1,13 +1,13 @@
 // src/app/customer-end-pages/[restaurantSlug]/page.tsx
 
-import { getRestaurantBySlug } from "@/lib/api/public";
+import { getRestaurantBySlugServer } from "@/lib/api/public-server";
 import { Scan } from 'lucide-react';
 import Link from "next/link";
 
 // This page now serves as a guide for users who land on the restaurant slug URL without a table ID.
 export default async function RestaurantLandingPage({ params }: { params: Promise<{ restaurantSlug: string }> }) {
   const { restaurantSlug } = await params;
-  const restaurant = await getRestaurantBySlug(restaurantSlug);
+  const restaurant = await getRestaurantBySlugServer(restaurantSlug);
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
