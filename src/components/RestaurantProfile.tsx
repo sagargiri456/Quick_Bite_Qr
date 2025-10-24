@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
-import Image from 'next/image';
-import { MapPin, Phone, Mail, User, Calendar, QrCode, CreditCard, Edit, Save, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+// import Image from 'next/image';
+import { MapPin, Phone, Mail, User, Calendar, Edit, Save, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -20,7 +20,6 @@ interface FormData {
   email: string;
   phone: string;
   address: string;
-  upi_id: string;
   logo_url: string;
 }
 
@@ -35,7 +34,6 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
     email: restaurant.email,
     phone: restaurant.phone,
     address: restaurant.address,
-    upi_id: restaurant.upi_id,
     logo_url: restaurant.logo_url || "",
   });
 
@@ -51,10 +49,6 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
     return phoneRegex.test(phone);
   };
 
-  const validateUpiId = (upiId: string): boolean => {
-    const upiRegex = /^[\w.-]+@[\w.-]+$/;
-    return upiRegex.test(upiId);
-  };
 
   const validateUrl = (url: string): boolean => {
     if (!url) return true;
@@ -83,9 +77,6 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
     if (formData.address.length < 10) {
       newErrors.address = "Address must be at least 10 characters";
     }
-    if (!validateUpiId(formData.upi_id)) {
-      newErrors.upi_id = "Invalid UPI ID format";
-    }
     if (formData.logo_url && !validateUrl(formData.logo_url)) {
       newErrors.logo_url = "Invalid logo URL";
     }
@@ -106,7 +97,6 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
       email: restaurant.email,
       phone: restaurant.phone,
       address: restaurant.address,
-      upi_id: restaurant.upi_id,
       logo_url: restaurant.logo_url || "",
     });
     setErrors({});
@@ -121,7 +111,6 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
       email: restaurant.email,
       phone: restaurant.phone,
       address: restaurant.address,
-      upi_id: restaurant.upi_id,
       logo_url: restaurant.logo_url || "",
     });
     setErrors({});
@@ -147,12 +136,8 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
 
     setIsLoading(true);
     try {
-      const qr_url = formData.upi_id !== restaurant.upi_id
-        ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${encodeURIComponent(formData.upi_id)}&pn=${encodeURIComponent(formData.restaurant_name)}`
-        : restaurant.qr_url;
       await onUpdate({
         ...formData,
-        qr_url,
         logo_url: formData.logo_url || null,
       });
       setIsEditing(false);
@@ -300,31 +285,17 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
                         <p className="text-sm text-red-500">{errors.address}</p>
                       )}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">UPI ID</label>
-                        <Input
-                          placeholder="yourname@paytm"
-                          value={formData.upi_id}
-                          onChange={(e) => handleInputChange('upi_id', e.target.value)}
-                          className={errors.upi_id ? 'border-red-500' : ''}
-                        />
-                        {errors.upi_id && (
-                          <p className="text-sm text-red-500">{errors.upi_id}</p>
-                        )}
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Logo URL (Optional)</label>
-                        <Input
-                          placeholder="https://example.com/logo.png"
-                          value={formData.logo_url}
-                          onChange={(e) => handleInputChange('logo_url', e.target.value)}
-                          className={errors.logo_url ? 'border-red-500' : ''}
-                        />
-                        {errors.logo_url && (
-                          <p className="text-sm text-red-500">{errors.logo_url}</p>
-                        )}
-                      </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Logo URL (Optional)</label>
+                      <Input
+                        placeholder="https://example.com/logo.png"
+                        value={formData.logo_url}
+                        onChange={(e) => handleInputChange('logo_url', e.target.value)}
+                        className={errors.logo_url ? 'border-red-500' : ''}
+                      />
+                      {errors.logo_url && (
+                        <p className="text-sm text-red-500">{errors.logo_url}</p>
+                      )}
                     </div>
                     <Separator />
                     <div className="flex justify-end gap-3">
@@ -395,51 +366,12 @@ const RestaurantProfile: React.FC<RestaurantProfileProps> = ({ restaurant, onUpd
                       </div>
                       <p className="font-medium leading-relaxed">{restaurant.address}</p>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CreditCard className="h-4 w-4" />
-                        UPI ID
-                      </div>
-                      <Badge variant="outline" className="font-mono">
-                        {restaurant.upi_id}
-                      </Badge>
-                    </div>
                   </div>
                 )}
               </CardContent>
             </Card>
           </div>
           <div className="space-y-6">
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <QrCode className="h-5 w-5 text-orange-500" />
-                  Payment QR Code
-                </CardTitle>
-                <CardDescription>
-                  Customers can scan this QR to pay via UPI
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="text-center">
-                <div className="inline-block p-4 bg-gray-50 rounded-lg">
-                  <Image
-                    src={restaurant.qr_url}
-                    alt="Payment QR Code"
-                    width={160}
-                    height={160}
-                    className="w-40 h-40 mx-auto"
-                  />
-                </div>
-                <div className="mt-4 space-y-2">
-                  <Badge variant="outline" className="font-mono text-xs">
-                    {restaurant.upi_id}
-                  </Badge>
-                  <p className="text-sm text-muted-foreground">
-                    UPI Payment Gateway
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
             <Card className="shadow-lg bg-gradient-to-br from-orange-500 to-red-500 text-white border-0">
               <CardHeader>
                 <CardTitle>Restaurant ID</CardTitle>

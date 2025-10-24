@@ -41,7 +41,7 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { restaurant_name, phone, address, upi_id, logo_url, banner_url, description } = body;
+  const { restaurant_name, phone, address, logo_url, banner_url, description } = body;
 
   const { data, error } = await supabase
     .from("restaurants")
@@ -49,7 +49,6 @@ export async function PUT(req: Request) {
       restaurant_name,
       phone,
       address,
-      upi_id,
       logo_url,
       banner_url,
       description,

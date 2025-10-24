@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import LiveOrders from "./orders/LiveOrders";
+import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
 
 export default function DashboardPage() {
   const [isOffline, setIsOffline] = useState(false);
@@ -82,8 +82,7 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              {/* <LiveOrdersPanel /> */}
-              <LiveOrders />
+                  <EnhancedLiveOrders />
             </motion.div>
           )}
         </div>

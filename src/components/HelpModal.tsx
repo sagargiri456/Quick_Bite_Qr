@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, HelpCircle, Search, MessageSquare, BookOpen, Phone, Mail, ChevronRight, CheckCircle2, AlertCircle, Star } from "lucide-react";
+import { X, HelpCircle, Search, MessageSquare, BookOpen, Phone, Mail, ChevronRight, AlertCircle, Star } from "lucide-react";
 
 interface HelpModalProps {
   isOpen: boolean;
@@ -49,25 +49,6 @@ export default function HelpModal({ isOpen, onClose }: HelpModalProps) {
         {
           question: "Can I manage multiple locations?",
           answer: "Yes! Our Business plan includes multi-location support, allowing you to manage all your restaurants from a single dashboard."
-        }
-      ]
-    },
-    {
-      category: "billing",
-      title: "Billing & Plans",
-      icon: <CheckCircle2 className="w-5 h-5" />,
-      questions: [
-        {
-          question: "What payment methods do you accept?",
-          answer: "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners."
-        },
-        {
-          question: "Can I cancel my subscription anytime?",
-          answer: "Yes! You can cancel or downgrade your plan at any time. There are no cancellation fees or long-term contracts."
-        },
-        {
-          question: "Do you offer a free trial?",
-          answer: "Yes! We offer a 30-day free trial for all paid plans. You can test all features before committing to a subscription."
         }
       ]
     }
