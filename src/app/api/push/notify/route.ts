@@ -4,14 +4,24 @@ import { NextResponse } from 'next/server';
 import webpush from 'web-push';
 import { createServerClient } from '@/lib/supabase/server';
 
-const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!;
-const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY!;
+const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY;
 const VAPID_SUBJECT = process.env.VAPID_SUBJECT || 'mailto:admin@example.com';
 
-webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+// Only set VAPID details if keys are available
+if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+  webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+}
 
 export async function POST(req: Request) {
   try {
+    // Check if VAPID keys are configured
+    if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
+      return NextResponse.json({ 
+        error: 'Push notifications not configured. VAPID keys are missing.' 
+      }, { status: 503 });
+    }
+
     const { orderId, title, message, url } = await req.json(); // Changed 'body' to 'message' for clarity
     if (!orderId) return NextResponse.json({ error: 'orderId required' }, { status: 400 });
 
