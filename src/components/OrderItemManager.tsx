@@ -145,7 +145,7 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
 
         {/* Individual Items */}
         <div className="space-y-3">
-          {order.items.map((item) => {
+          {order.items?.length > 0 ? order.items.map((item) => {
             const isUpdating = updatingItems.has(item.id);
             const nextStatus = getNextStatus(item.status);
             const eta = etaChoices[item.id] ?? 15;
@@ -221,7 +221,12 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
                 </div>
               </div>
             );
-          })}
+          }) : (
+            <div className="text-center py-8 text-gray-500">
+              <Package className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+              <p>No items found for this order.</p>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

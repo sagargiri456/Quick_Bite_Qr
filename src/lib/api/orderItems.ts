@@ -125,7 +125,7 @@ export async function getRestaurantOrders(): Promise<{
   error?: string 
 }> {
   try {
-    const response = await fetch('/api/orders', {
+    const response = await fetch('/api/orders/enhanced', {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',

@@ -46,12 +46,16 @@ const EnhancedLiveOrders: React.FC = () => {
 
   const filteredOrders = orders.filter(order => {
     if (activeStatus === 'all') return true;
-    return order.order.status === activeStatus;
+    // Add safety check for order structure
+    return order?.order?.status === activeStatus;
   });
 
   const getStatusCounts = () => {
     return orders.reduce((acc, order) => {
-      acc[order.order.status] = (acc[order.order.status] || 0) + 1;
+      // Add safety check for order structure
+      if (order?.order?.status) {
+        acc[order.order.status] = (acc[order.order.status] || 0) + 1;
+      }
       return acc;
     }, {} as Record<string, number>);
   };
