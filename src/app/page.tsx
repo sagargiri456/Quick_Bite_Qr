@@ -1436,6 +1436,9 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 px-4">
               Loved by <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Restaurants</span> Worldwide
             </h2>
+            {/* <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 sm:mb-4 px-4">
+              Loved by <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Restaurants</span> Worldwide
+            </h2> */}
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto px-4">
               Join thousands of satisfied restaurant owners who have transformed their dining experience with QuickBiteQR.
             </p>
