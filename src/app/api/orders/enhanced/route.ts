@@ -53,7 +53,6 @@ export async function GET() {
         status,
         total_amount,
         created_at,
-        updated_at,
         tables(table_number),
         restaurants(id, restaurant_name)
       `)
@@ -143,7 +142,6 @@ export async function GET() {
             status: order.status || 'pending',
             total_amount: order.total_amount || 0,
             created_at: order.created_at,
-            updated_at: order.updated_at || order.created_at,
             table: tableData,
             restaurant: restaurantData,
           },
