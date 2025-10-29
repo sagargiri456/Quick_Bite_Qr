@@ -13,7 +13,14 @@ export async function GET() {
 
     const {
       data: { user },
+      error: userError,
     } = await supabase.auth.getUser();
+    
+    if (userError) {
+      console.error("Error getting user:", userError);
+      return NextResponse.json({ error: "Authentication error: " + userError.message }, { status: 401 });
+    }
+    
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -25,11 +32,19 @@ export async function GET() {
       .eq("user_id", user.id)
       .single();
 
-    if (restaurantError || !restaurant) {
+    if (restaurantError) {
+      console.error("Restaurant query error:", restaurantError);
+      return NextResponse.json({ 
+        error: "Restaurant lookup failed: " + restaurantError.message 
+      }, { status: 404 });
+    }
+    
+    if (!restaurant) {
       return NextResponse.json({ error: "Restaurant not found for this user" }, { status: 404 });
     }
 
     // Get orders with all related data
+    // Using the same format as other working routes
     const { data: orders, error: ordersError } = await supabase
       .from("orders")
       .select(`
@@ -39,15 +54,22 @@ export async function GET() {
         total_amount,
         created_at,
         updated_at,
-        table:tables(table_number),
-        restaurant:restaurants(id, restaurant_name)
+        tables(table_number),
+        restaurants(id, restaurant_name)
       `)
       .eq("restaurant_id", restaurant.id)
       .order("created_at", { ascending: false });
 
     if (ordersError) {
       console.error("Error fetching orders:", ordersError);
-      return NextResponse.json({ error: "Failed to fetch orders" }, { status: 500 });
+      return NextResponse.json({ 
+        error: "Failed to fetch orders: " + ordersError.message 
+      }, { status: 500 });
+    }
+
+    // Return empty array if no orders found (this is valid, not an error)
+    if (!orders || orders.length === 0) {
+      return NextResponse.json([]);
     }
 
     // For each order, get the items
@@ -94,6 +116,26 @@ export async function GET() {
           hasPreparingItems: validItems.some((item: { status: string }) => item.status === "preparing") || false,
         };
 
+        // Handle restaurant data (Supabase returns as object or array)
+        let restaurantData: { id: string; restaurant_name: string } = { id: '', restaurant_name: '' };
+        if (order.restaurants) {
+          if (Array.isArray(order.restaurants) && order.restaurants.length > 0) {
+            restaurantData = order.restaurants[0];
+          } else if (typeof order.restaurants === 'object' && order.restaurants !== null) {
+            restaurantData = order.restaurants as { id: string; restaurant_name: string };
+          }
+        }
+
+        // Handle table data (Supabase returns as object or array)
+        let tableData: { table_number: string } | null = null;
+        if (order.tables) {
+          if (Array.isArray(order.tables) && order.tables.length > 0) {
+            tableData = order.tables[0];
+          } else if (typeof order.tables === 'object' && order.tables !== null) {
+            tableData = order.tables as { table_number: string };
+          }
+        }
+
         ordersWithItems.push({
           order: {
             id: order.id,
@@ -102,8 +144,8 @@ export async function GET() {
             total_amount: order.total_amount || 0,
             created_at: order.created_at,
             updated_at: order.updated_at || order.created_at,
-            table: order.table || null,
-            restaurant: order.restaurant || { id: '', restaurant_name: '' },
+            table: tableData,
+            restaurant: restaurantData,
           },
           items: validItems,
           stats: orderStats,
@@ -117,6 +159,9 @@ export async function GET() {
     return NextResponse.json(ordersWithItems);
   } catch (error) {
     console.error("Enhanced orders API error:", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ 
+      error: "Internal server error: " + errorMessage 
+    }, { status: 500 });
   }
 }
