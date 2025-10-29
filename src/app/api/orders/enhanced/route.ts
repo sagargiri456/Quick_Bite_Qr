@@ -121,7 +121,7 @@ export async function GET() {
         if (order.restaurants) {
           if (Array.isArray(order.restaurants) && order.restaurants.length > 0) {
             restaurantData = order.restaurants[0];
-          } else if (typeof order.restaurants === 'object' && order.restaurants !== null) {
+          } else if (typeof order.restaurants === 'object' && order.restaurants !== null && !Array.isArray(order.restaurants)) {
             restaurantData = order.restaurants as { id: string; restaurant_name: string };
           }
         }
@@ -131,7 +131,7 @@ export async function GET() {
         if (order.tables) {
           if (Array.isArray(order.tables) && order.tables.length > 0) {
             tableData = order.tables[0];
-          } else if (typeof order.tables === 'object' && order.tables !== null) {
+          } else if (typeof order.tables === 'object' && order.tables !== null && !Array.isArray(order.tables)) {
             tableData = order.tables as { table_number: string };
           }
         }
