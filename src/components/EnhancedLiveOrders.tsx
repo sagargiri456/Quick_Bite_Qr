@@ -25,14 +25,18 @@ const EnhancedLiveOrders: React.FC = () => {
       const result = await getRestaurantOrders();
       
       if (result.success && result.data) {
-        setOrders(result.data);
+        // Filter out any invalid orders and ensure data integrity
+        const validOrders = result.data.filter(
+          (order) => order && order.order && order.items && Array.isArray(order.items)
+        );
+        setOrders(validOrders);
       } else {
         setError(result.error || 'Failed to fetch orders');
         setOrders([]);
       }
     } catch (err) {
       console.error('Error fetching orders:', err);
-      setError('An unexpected error occurred');
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
       setOrders([]);
     } finally {
       setLoading(false);
@@ -45,16 +49,18 @@ const EnhancedLiveOrders: React.FC = () => {
   }, [fetchOrders]);
 
   const filteredOrders = orders.filter(order => {
+    if (!order || !order.order) return false;
     if (activeStatus === 'all') return true;
     // Add safety check for order structure
-    return order?.order?.status === activeStatus;
+    return order.order.status === activeStatus;
   });
 
   const getStatusCounts = () => {
     return orders.reduce((acc, order) => {
       // Add safety check for order structure
-      if (order?.order?.status) {
-        acc[order.order.status] = (acc[order.order.status] || 0) + 1;
+      if (order && order.order && order.order.status) {
+        const status = order.order.status;
+        acc[status] = (acc[status] || 0) + 1;
       }
       return acc;
     }, {} as Record<string, number>);

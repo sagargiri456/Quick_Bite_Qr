@@ -76,33 +76,36 @@ export async function GET() {
           continue;
         }
 
+        // Filter out items with null menu_item (in case menu item was deleted)
+        const validItems = items?.filter(item => item.menu_item != null) || [];
+
         // Calculate order statistics
-        const totalItems = items?.length || 0;
-        const statusCounts = items?.reduce((acc: Record<string, number>, item: { status: string }) => {
+        const totalItems = validItems.length;
+        const statusCounts = validItems.reduce((acc: Record<string, number>, item: { status: string }) => {
           acc[item.status] = (acc[item.status] || 0) + 1;
           return acc;
-        }, {}) || {};
+        }, {});
 
         const orderStats = {
           totalItems,
           statusCounts,
-          allItemsReady: items?.every((item: { status: string }) => item.status === "ready" || item.status === "served") || false,
-          allItemsServed: items?.every((item: { status: string }) => item.status === "served") || false,
-          hasPreparingItems: items?.some((item: { status: string }) => item.status === "preparing") || false,
+          allItemsReady: validItems.every((item: { status: string }) => item.status === "ready" || item.status === "served") || false,
+          allItemsServed: validItems.every((item: { status: string }) => item.status === "served") || false,
+          hasPreparingItems: validItems.some((item: { status: string }) => item.status === "preparing") || false,
         };
 
         ordersWithItems.push({
           order: {
             id: order.id,
-            track_code: order.track_code,
-            status: order.status,
-            total_amount: order.total_amount,
+            track_code: order.track_code || '',
+            status: order.status || 'pending',
+            total_amount: order.total_amount || 0,
             created_at: order.created_at,
-            updated_at: order.updated_at,
-            table: order.table,
-            restaurant: order.restaurant,
+            updated_at: order.updated_at || order.created_at,
+            table: order.table || null,
+            restaurant: order.restaurant || { id: '', restaurant_name: '' },
           },
-          items: items || [],
+          items: validItems,
           stats: orderStats,
         });
       } catch (error) {

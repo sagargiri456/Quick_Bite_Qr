@@ -106,7 +106,7 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
               Order #{order.order.track_code}
             </CardTitle>
             <p className="text-sm text-gray-600 mt-1">
-              Table {order.order.table.table_number} • {order.stats.totalItems} items
+              {order.order.table?.table_number ? `Table ${order.order.table.table_number}` : 'No table'} • {order.stats.totalItems} items
             </p>
           </div>
           <div className="text-right">
@@ -154,7 +154,9 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
               <div key={item.id} className="border rounded-lg p-3 bg-gray-50">
                 <div className="flex justify-between items-start mb-2">
                   <div className="flex-1">
-                    <h4 className="font-semibold text-gray-900">{item.menu_item.name}</h4>
+                    <h4 className="font-semibold text-gray-900">
+                      {item.menu_item?.name || 'Unknown Item'}
+                    </h4>
                     <p className="text-sm text-gray-600">
                       Qty: {item.quantity} × ₹{item.price.toFixed(2)} = ₹{(item.quantity * item.price).toFixed(2)}
                     </p>

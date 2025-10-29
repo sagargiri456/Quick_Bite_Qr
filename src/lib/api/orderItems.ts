@@ -17,7 +17,7 @@ export interface OrderItem {
     name: string;
     description?: string;
     image_url?: string;
-  };
+  } | null;
   quantity: number;
   price: number;
   status: OrderItemStatus;
@@ -36,7 +36,7 @@ export interface OrderWithItems {
     created_at: string;
     table: {
       table_number: string;
-    };
+    } | null;
     restaurant: {
       id: string;
       restaurant_name: string;
