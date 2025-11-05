@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
 
 export default function DashboardPage() {
@@ -32,15 +31,6 @@ export default function DashboardPage() {
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30">
       {/* Hero / Banner Section */}
       <div className="relative overflow-hidden rounded-xl mb-4 lg:mb-8">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/restaurant-interior.jpg"
-            alt="Restaurant Interior"
-            fill
-            className="object-cover opacity-20"
-            priority
-          />
-        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-purple-900/60 to-indigo-900/40 z-10"></div>
         <div className="relative z-20 p-4 sm:p-6 lg:p-10 text-white">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
@@ -82,7 +72,7 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-                  <EnhancedLiveOrders />
+              <EnhancedLiveOrders />
             </motion.div>
           )}
         </div>

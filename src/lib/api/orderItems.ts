@@ -34,12 +34,17 @@ export interface OrderWithItems {
     status: string;
     total_amount: number;
     created_at: string;
+    is_prepaid?: boolean;
+    estimated_time?: number | null;
+    table_id?: number | null;
+    restaurant_id?: string;
     table: {
       table_number: string;
     } | null;
     restaurant: {
       id: string;
       restaurant_name: string;
+      user_id?: string;
     };
   };
   items: OrderItem[];
@@ -117,30 +122,65 @@ export async function getOrderWithItems(orderId: string): Promise<{
 }
 
 /**
- * Get all orders for the current restaurant with item details
+ * Get all orders for the current restaurant with item details (paginated)
  */
-export async function getRestaurantOrders(): Promise<{ 
+export async function getRestaurantOrders(page: number = 1, limit: number = 10): Promise<{ 
   success: boolean; 
   data?: OrderWithItems[]; 
+  pagination?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
   error?: string 
 }> {
   try {
-    const response = await fetch('/api/orders/enhanced', {
+    const url = `/api/orders/enhanced?page=${page}&limit=${limit}`;
+    console.log('[getRestaurantOrders] Calling', url);
+    const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
     });
 
+    console.log('[getRestaurantOrders] Response status:', response.status, response.statusText);
+
     if (!response.ok) {
-      const errorData = await response.json();
+      let errorData;
+      try {
+        errorData = await response.json();
+      } catch {
+        errorData = { error: `HTTP ${response.status}: ${response.statusText}` };
+      }
+      console.error('[getRestaurantOrders] Error response:', errorData);
       return { success: false, error: errorData.error || 'Failed to fetch orders' };
     }
 
-    const data = await response.json();
-    return { success: true, data };
+    const result = await response.json();
+    
+    // Handle both old format (array) and new format (object with data and pagination)
+    if (Array.isArray(result)) {
+      // Legacy format - return as is
+      console.log('[getRestaurantOrders] Success, received', result.length, 'orders (legacy format)');
+      return { success: true, data: result };
+    } else if (result.data && Array.isArray(result.data)) {
+      // New paginated format
+      console.log('[getRestaurantOrders] Success, received', result.data.length, 'orders (page', result.pagination?.page, 'of', result.pagination?.totalPages, ')');
+      return { 
+        success: true, 
+        data: result.data,
+        pagination: result.pagination
+      };
+    } else {
+      console.error('[getRestaurantOrders] Unexpected response format:', result);
+      return { success: false, error: 'Unexpected response format' };
+    }
   } catch (error) {
-    console.error('Error fetching restaurant orders:', error);
+    console.error('[getRestaurantOrders] Exception:', error);
     return { 
       success: false, 
       error: error instanceof Error ? error.message : 'Unknown error occurred' 

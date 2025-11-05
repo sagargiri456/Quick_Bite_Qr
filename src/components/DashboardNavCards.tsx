@@ -9,6 +9,7 @@ import {
   List,
   Table as TableIcon,
   LogOut,
+  BarChart3,
 } from "lucide-react";
 import { logout } from "@/lib/auth/logout";
 
@@ -99,6 +100,21 @@ export function DashboardNavCards({ onClose }: DashboardNavCardsProps) {
         <div>
           <div className="text-slate-800 font-semibold text-sm sm:text-base">Orders</div>
           <div className="text-slate-600 text-xs">Orders data</div>
+        </div>
+      </Link>
+
+      {/* Analytics */}
+      <Link
+        href="/dashboard/analytics"
+        onClick={handleLinkClick}
+        className="group relative flex items-center gap-3 sm:gap-4 overflow-hidden bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl border border-orange-100 shadow hover:shadow-lg transition-all duration-300 p-3 sm:p-4"
+      >
+        <div className="p-2.5 sm:p-3 rounded-lg bg-gradient-to-br from-orange-600 to-orange-500 text-white shadow-md">
+          <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
+        </div>
+        <div>
+          <div className="text-slate-800 font-semibold text-sm sm:text-base">Analytics</div>
+          <div className="text-slate-600 text-xs">Insights & reports</div>
         </div>
       </Link>
 
