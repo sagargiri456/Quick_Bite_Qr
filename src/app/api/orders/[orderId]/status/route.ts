@@ -7,6 +7,8 @@ const CLIENT_TO_DB_STATUS: Record<string, string> = {
   Confirmed: "confirmed",
   Preparing: "preparing",
   Ready: "ready",
+  Serve: "ready", // "Serve" maps to "ready" status for orders
+  Served: "ready", // "Served" also maps to "ready" for orders
   Complete: "complete",
   Cancelled: "cancelled",
 
@@ -15,6 +17,7 @@ const CLIENT_TO_DB_STATUS: Record<string, string> = {
   confirmed: "confirmed",
   preparing: "preparing",
   ready: "ready",
+  served: "ready", // lowercase "served" also maps to "ready" for orders
   complete: "complete",
   cancelled: "cancelled",
 };
@@ -82,9 +85,17 @@ export async function PUT(
     // Map incoming status to DB enum value (lowercase)
     const updatePayload: { status?: string; estimated_time?: number | null } = {};
     if (incomingStatus) {
-      const mapped = CLIENT_TO_DB_STATUS[incomingStatus];
+      // Normalize the incoming status (handle case variations)
+      const normalizedStatus = String(incomingStatus).trim();
+      const mapped = CLIENT_TO_DB_STATUS[normalizedStatus] || 
+                     CLIENT_TO_DB_STATUS[normalizedStatus.toLowerCase()] ||
+                     CLIENT_TO_DB_STATUS[normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1).toLowerCase()];
+      
       if (!mapped) {
-        return NextResponse.json({ error: `Unknown status value: ${incomingStatus}` }, { status: 400 });
+        console.error(`[Order Status API] Unknown status value: ${incomingStatus} (normalized: ${normalizedStatus})`);
+        return NextResponse.json({ 
+          error: `Unknown status value: ${incomingStatus}. Valid values are: pending, confirmed, preparing, ready, complete, cancelled` 
+        }, { status: 400 });
       }
       updatePayload.status = mapped;
     }

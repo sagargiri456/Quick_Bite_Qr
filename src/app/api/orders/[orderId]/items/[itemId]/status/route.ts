@@ -8,6 +8,7 @@ const CLIENT_TO_DB_STATUS: Record<string, string> = {
   Preparing: "preparing",
   Ready: "ready",
   Served: "served",
+  Serve: "served", // Handle "Serve" variant (without 'd')
   Cancelled: "cancelled",
   
   // Accept lowercase variants
@@ -80,9 +81,17 @@ export async function PUT(
     }
 
     // Map status to database value
-    const dbStatus = CLIENT_TO_DB_STATUS[incomingStatus];
+    // Normalize the incoming status (handle case variations)
+    const normalizedStatus = String(incomingStatus).trim();
+    const dbStatus = CLIENT_TO_DB_STATUS[normalizedStatus] || 
+                     CLIENT_TO_DB_STATUS[normalizedStatus.toLowerCase()] ||
+                     CLIENT_TO_DB_STATUS[normalizedStatus.charAt(0).toUpperCase() + normalizedStatus.slice(1).toLowerCase()];
+    
     if (!dbStatus) {
-      return NextResponse.json({ error: `Invalid status: ${incomingStatus}` }, { status: 400 });
+      console.error(`[Status API] Unknown status value: ${incomingStatus} (normalized: ${normalizedStatus})`);
+      return NextResponse.json({ 
+        error: `Unknown status value: ${incomingStatus}. Valid values are: pending, confirmed, preparing, ready, served, cancelled` 
+      }, { status: 400 });
     }
 
     // Update the order item status
