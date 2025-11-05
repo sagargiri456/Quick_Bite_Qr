@@ -87,13 +87,13 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
 
   const getStatusButtonVariant = (status: OrderItemStatus): string => {
     switch (status) {
-      case 'pending': return 'bg-yellow-500 hover:bg-yellow-600';
-      case 'confirmed': return 'bg-blue-500 hover:bg-blue-600';
-      case 'preparing': return 'bg-purple-500 hover:bg-purple-600';
-      case 'ready': return 'bg-green-500 hover:bg-green-600';
-      case 'served': return 'bg-gray-500';
-      case 'cancelled': return 'bg-red-500';
-      default: return 'bg-gray-500';
+      case 'pending': return 'bg-yellow-500 hover:bg-yellow-600 text-white';
+      case 'confirmed': return 'bg-blue-500 hover:bg-blue-600 text-white';
+      case 'preparing': return 'bg-purple-500 hover:bg-purple-600 text-white';
+      case 'ready': return 'bg-green-500 hover:bg-green-600 text-white';
+      case 'served': return 'bg-gray-500 hover:bg-gray-600 text-white';
+      case 'cancelled': return 'bg-red-500 hover:bg-red-600 text-white';
+      default: return 'bg-gray-500 hover:bg-gray-600 text-white';
     }
   };
 
@@ -177,7 +177,7 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
                     <select
                       value={eta}
                       onChange={(e) => setEtaChoices(prev => ({ ...prev, [item.id]: Number(e.target.value) }))}
-                      className="text-xs border rounded px-2 py-1"
+                      className="text-xs border border-slate-300 bg-white text-gray-900 rounded px-2 py-1 transition-colors hover:border-slate-400"
                     >
                       {ETA_PRESETS.map((minutes) => (
                         <option key={minutes} value={minutes}>
@@ -195,7 +195,7 @@ const OrderItemManager: React.FC<OrderItemManagerProps> = ({ order, onOrderUpdat
                       size="sm"
                       onClick={() => handleItemStatusUpdate(item.id, nextStatus, eta)}
                       disabled={isUpdating}
-                      className={`${getStatusButtonVariant(item.status)} text-white text-xs`}
+                      className={`${getStatusButtonVariant(item.status)} text-xs`}
                     >
                       {isUpdating ? (
                         <Loader2 className="h-3 w-3 animate-spin mr-1" />
