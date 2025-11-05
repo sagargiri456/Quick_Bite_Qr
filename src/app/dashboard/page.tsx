@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
+// import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
+// import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
+import LiveOrders from "./orders/LiveOrders";
 
 export default function DashboardPage() {
   const [isOffline, setIsOffline] = useState(false);
@@ -33,13 +35,13 @@ export default function DashboardPage() {
       {/* Hero / Banner Section */}
       <div className="relative overflow-hidden rounded-xl mb-4 lg:mb-8">
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/restaurant-interior.jpg"
-            alt="Restaurant Interior"
-            fill
-            className="object-cover opacity-20"
-            priority
-          />
+          {/* <Image */}
+            {/* // src="/restaurant-interior.jpg" */}
+            {/* // alt="Restaurant Interior" */}
+            {/* // fill */}
+            {/* // className="object-cover opacity-20" */}
+            {/* // priority */}
+          {/* // /> */}
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-purple-900/60 to-indigo-900/40 z-10"></div>
         <div className="relative z-20 p-4 sm:p-6 lg:p-10 text-white">
@@ -82,7 +84,8 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-                  <EnhancedLiveOrders />
+                  {/* <EnhancedLiveOrders /> */}
+                  <LiveOrders/>
             </motion.div>
           )}
         </div>
