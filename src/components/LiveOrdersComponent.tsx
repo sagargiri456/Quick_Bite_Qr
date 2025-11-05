@@ -276,13 +276,8 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                           <span className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></span>
                           <span className="font-mono text-xs">{formatDate(order.created_at)}</span>
                           <span className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></span>
-                          <span className={cn(
-                            "inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-semibold w-fit",
-                            order.order.is_prepaid 
-                              ? "bg-green-100 text-green-800 border border-green-200"
-                              : "bg-blue-100 text-blue-800 border border-blue-200"
-                          )}>
-                            {order.order.is_prepaid ? 'Prepaid' : 'Pay on Table'}
+                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-semibold w-fit bg-blue-100 text-blue-800 border border-blue-200">
+                            Pay on Table
                           </span>
                         </div>
                       </div>

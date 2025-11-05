@@ -44,6 +44,7 @@ export async function POST(req: Request) {
       menu_item: i.id,
       quantity: i.quantity,
       price: i.price,
+      status: "pending", // Initialize each item with pending status
     }));
     const { error: itemsError } = await supabase.from("order_items").insert(itemsPayload);
 

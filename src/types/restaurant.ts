@@ -13,7 +13,5 @@ export interface Restaurant {
   logo_url?: string
   banner_url?: string
   is_active?: boolean
-  upi_id?: string
-  qr_url?: string
   owner_name?: string
 }

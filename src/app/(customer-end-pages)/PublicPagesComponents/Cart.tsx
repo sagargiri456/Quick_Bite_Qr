@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useCartStore } from '@/app/(customer-end-pages)/store/cartStore';
 import CartItem from './CartItem';
-import { X, ShoppingCart, Loader2, CreditCard, Landmark } from 'lucide-react';
+import { X, ShoppingCart, Loader2, Landmark } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 interface CartProps {
@@ -14,7 +14,7 @@ interface CartProps {
   restaurantSlug: string;
 }
 
-type LoadingState = null | 'online' | 'table';
+type LoadingState = null | 'table';
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(price);
@@ -40,19 +40,19 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
     };
   }, []);
 
-  // Reset loading state when user returns from UPI app
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible' && isLoading === 'online') {
-        // User returned without completing payment - reset loading state
-        setIsLoading(null);
-        setErrorMessage('Payment was not completed. Please try again.');
-      }
-    };
+  // Reset loading state when user returns from UPI app (removed since we no longer have online payments)
+  // useEffect(() => {
+  //   const handleVisibilityChange = () => {
+  //     if (document.visibilityState === 'visible' && isLoading === 'online') {
+  //       // User returned without completing payment - reset loading state
+  //       setIsLoading(null);
+  //       setErrorMessage('Payment was not completed. Please try again.');
+  //     }
+  //   };
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [isLoading]);
+  //   document.addEventListener('visibilitychange', handleVisibilityChange);
+  //   return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  // }, [isLoading]);
 
   const handleApiCall = async (url: string, body: object) => {
     try {
@@ -85,97 +85,7 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
     }
   };
 
-  const openUpiApp = async (upiLink: string): Promise<boolean> => {
-    try {
-      const userAgent = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(userAgent);
-      const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
 
-      if (isAndroid) {
-        // For Android, try UPI scheme first
-        window.location.href = upiLink;
-        
-        // Fallback to intent after delay
-        setTimeout(() => {
-          if (isMountedRef.current) {
-            const encoded = encodeURIComponent(upiLink);
-            const intentUrl = `intent:${encoded}#Intent;scheme=upi;end`;
-            try {
-              window.location.href = intentUrl;
-            } catch (err) {
-              console.warn('Intent fallback failed:', err);
-            }
-          }
-        }, 1000);
-        
-        return true;
-      } else if (isIOS) {
-        // For iOS, try UPI scheme
-        window.location.href = upiLink;
-        return true;
-      } else {
-        // Desktop or other platforms - go to checkout page
-        return false;
-      }
-    } catch (error) {
-      console.error('Failed to open UPI app:', error);
-      return false;
-    }
-  };
-
-  const handlePayOnline = async () => {
-    if (items.length === 0) {
-      setErrorMessage('Your cart is empty.');
-      return;
-    }
-
-    setIsLoading('online');
-    setErrorMessage(null);
-
-    try {
-      // Create order
-      const createResp = await handleApiCall('/api/checkout', {
-        cartItems: items,
-        restaurantId,
-        tableNumber,
-        totalAmount: totalPrice(),
-      });
-
-      // Normalize response structure
-      const upiLink = createResp?.upiLink || createResp?.upi_link;
-      const trackCode = createResp?.trackCode || createResp?.track_code;
-
-      if (!trackCode) {
-        throw new Error(createResp?.error || 'Failed to create order - missing track code.');
-      }
-
-      // Clear cart early since we're proceeding with payment
-      setOrderSuccess(true);
-      clearCart();
-
-      // Try to open UPI app if link is available
-      if (upiLink) {
-        const upiOpened = await openUpiApp(upiLink);
-        if (upiOpened) {
-          // UPI app should open, user will return later
-          return;
-        }
-      }
-
-      // Fallback: redirect to checkout page
-      router.push(`/checkout/${trackCode}?slug=${restaurantSlug}`);
-
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error 
-        ? error.message 
-        : 'An unexpected error occurred while processing payment.';
-      
-      console.error('Pay online error:', error);
-      safeSetState(() => setErrorMessage(errorMessage));
-    } finally {
-      safeSetState(() => setIsLoading(null));
-    }
-  };
 
   const handlePayOnTable = async () => {
     if (items.length === 0) {
@@ -248,7 +158,7 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
             <button 
               onClick={handleClose} 
               className="p-2 rounded-full hover:bg-gray-100 transition-colors"
-              disabled={isLoading === 'online'} // Prevent closing during UPI flow
+              disabled={isLoading === 'table'} // Prevent closing during order placement
             >
               <X size={20} className="sm:w-6 sm:h-6" />
             </button>
@@ -302,19 +212,6 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
                   )}
                   
                   <div className="space-y-2 sm:space-y-3">
-                    <button
-                      onClick={handlePayOnline}
-                      disabled={disabled}
-                      className="w-full bg-blue-600 text-white font-bold py-2.5 sm:py-3 rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center text-sm sm:text-base"
-                    >
-                      {isLoading === 'online' ? (
-                        <Loader2 className="mr-2 h-4 w-4 sm:h-5 sm:w-5 animate-spin" />
-                      ) : (
-                        <CreditCard className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                      )}
-                      {isLoading === 'online' ? 'Processing...' : 'Pay Online (Prepaid)'}
-                    </button>
-                    
                     <button
                       onClick={handlePayOnTable}
                       disabled={disabled}

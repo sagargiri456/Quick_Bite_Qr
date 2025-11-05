@@ -5,14 +5,20 @@ import { createServerClient } from "@/lib/supabase/server";
 
 // GET all menu items for the logged-in restaurant
 export async function GET() {
-  const supabase = await createServerClient(); // FIXED: Removed await
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // Check if Supabase environment variables are available
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return NextResponse.json({ error: "Supabase not configured" }, { status: 503 });
   }
+
+  try {
+    const supabase = await createServerClient();
+
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
   
   // Find the restaurant for this user
   const { data: restaurant, error: restaurantError } = await supabase
@@ -36,4 +42,8 @@ export async function GET() {
   }
 
   return NextResponse.json(data);
+  } catch (error) {
+    console.error("Error in menus API:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+  }
 }
