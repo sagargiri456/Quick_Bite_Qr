@@ -2,10 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+<<<<<<< HEAD
 import Image from "next/image";
 // import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
 // import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
 import LiveOrders from "./orders/LiveOrders";
+=======
+import EnhancedLiveOrders from "@/components/EnhancedLiveOrders";
+>>>>>>> 112978adc67d4a4d218949a0b78323e8949254bf
 
 export default function DashboardPage() {
   const [isOffline, setIsOffline] = useState(false);
@@ -34,6 +38,7 @@ export default function DashboardPage() {
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30">
       {/* Hero / Banner Section */}
       <div className="relative overflow-hidden rounded-xl mb-4 lg:mb-8">
+<<<<<<< HEAD
         <div className="absolute inset-0 z-0">
           {/* <Image */}
             {/* // src="/restaurant-interior.jpg" */}
@@ -43,6 +48,8 @@ export default function DashboardPage() {
             {/* // priority */}
           {/* // /> */}
         </div>
+=======
+>>>>>>> 112978adc67d4a4d218949a0b78323e8949254bf
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-purple-900/60 to-indigo-900/40 z-10"></div>
         <div className="relative z-20 p-4 sm:p-6 lg:p-10 text-white">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
@@ -84,8 +91,12 @@ export default function DashboardPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
+<<<<<<< HEAD
                   {/* <EnhancedLiveOrders /> */}
                   <LiveOrders/>
+=======
+              <EnhancedLiveOrders />
+>>>>>>> 112978adc67d4a4d218949a0b78323e8949254bf
             </motion.div>
           )}
         </div>
