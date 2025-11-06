@@ -33,11 +33,53 @@ export async function updateMenuItem(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(updates),
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) {
+    const errorText = await res.text();
+    let errorMessage = `Failed to update menu item (${res.status})`;
+    try {
+      const errorJson = JSON.parse(errorText);
+      errorMessage = errorJson.error || errorMessage;
+      console.error("Update error details:", errorJson);
+      if (errorJson.code) {
+        console.error("Supabase error code:", errorJson.code);
+      }
+      if (errorJson.details) {
+        console.error("Supabase error details:", errorJson.details);
+      }
+    } catch {
+      errorMessage = errorText || errorMessage;
+    }
+    throw new Error(errorMessage);
+  }
   return res.json();
 }
 
 export async function deleteMenuItem(id: number): Promise<void> {
   const res = await fetch(`/api/menu/${id}`, { method: "DELETE" });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) {
+    const errorText = await res.text();
+    let errorMessage = `Failed to delete menu item (${res.status})`;
+    let debugInfo: {
+      orderItemsCount?: number;
+      orderItems?: Array<{ id: string; order_id: string; menu_item: string | number }>;
+      orders?: Array<{ id: string; track_code: string; status: string; created_at: string }>;
+    } | null = null;
+    try {
+      const errorJson = JSON.parse(errorText);
+      errorMessage = errorJson.error || errorMessage;
+      debugInfo = errorJson.debug || null;
+      
+      // Log debug info to console if available
+      if (debugInfo) {
+        console.log("🔍 Debug info from server:", debugInfo);
+        console.log(`Found ${debugInfo.orderItemsCount} order items using this menu item`);
+        if (debugInfo.orders && debugInfo.orders.length > 0) {
+          console.log("Orders using this menu item:", debugInfo.orders);
+        }
+      }
+    } catch {
+      errorMessage = errorText || errorMessage;
+    }
+    throw new Error(errorMessage);
+  }
 }

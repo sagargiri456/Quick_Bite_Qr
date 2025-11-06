@@ -17,7 +17,7 @@ import { MenuItem } from "@/types/menu";
 // Consider consolidating into one to simplify maintenance.
 
 export default function MenuItemsPage() {
-  const { menuItems, loading, error, deleteMenuItem } = useMenuItems();
+  const { menuItems, loading, error, deleteMenuItem, updateMenuItem } = useMenuItems();
   const [searchTerm, setSearchTerm] = useState("");
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<MenuItem | null>(null);
@@ -43,8 +43,36 @@ export default function MenuItemsPage() {
       toast.success(`"${itemToDelete.name}" was deleted successfully.`);
       setDeleteModalOpen(false);
       setItemToDelete(null);
-    } catch {
-      toast.error("Failed to delete the item.");
+    } catch (error) {
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : "Failed to delete the item.";
+      
+      // Check if error is about foreign key constraint
+      if (errorMessage.includes('existing orders') || errorMessage.includes('foreign key')) {
+        // Show error and ask if user wants to mark as unavailable
+        toast.error(errorMessage, {
+          duration: 6000,
+        });
+        
+        // Ask user if they want to mark as unavailable instead
+        setTimeout(() => {
+          if (confirm(`Would you like to mark "${itemToDelete.name}" as unavailable instead?`)) {
+            updateMenuItem(itemToDelete.id, { available: false })
+              .then(() => {
+                toast.success(`"${itemToDelete.name}" has been marked as unavailable.`);
+                setDeleteModalOpen(false);
+                setItemToDelete(null);
+              })
+              .catch((updateError) => {
+                console.error('Update error:', updateError);
+                toast.error('Failed to mark item as unavailable.');
+              });
+          }
+        }, 100);
+      } else {
+        toast.error(errorMessage);
+      }
     } finally {
       setIsDeleting(false);
     }

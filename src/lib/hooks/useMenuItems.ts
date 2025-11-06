@@ -56,9 +56,14 @@ export function useMenuItems() {
   const deleteMenuItem = async (id: number) => {
     try {
       await menuApi.deleteMenuItem(id);
+      // Remove from local state immediately
       setMenuItems(prev => prev.filter(item => item.id !== id));
+      // Also refresh to ensure we're in sync with the database
+      await fetchMenuItems();
     } catch (err) {
       console.error("Failed to delete item:", err);
+      // Refresh menu items in case of error to ensure UI is correct
+      await fetchMenuItems();
       throw err; // Re-throw error so calling component can handle it
     }
   };
