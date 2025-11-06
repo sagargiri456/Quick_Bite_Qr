@@ -361,7 +361,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                           {order.status === 'Confirmed' && (
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2">
                               <select
-                                className="h-10 sm:h-9 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-1 text-xs font-medium shadow-sm transition-all duration-300 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50 hover:border-primary/50 hover:shadow-md"
+                                className="h-10 sm:h-9 rounded-lg border-2 border-gray-300 bg-white px-3 py-1 text-xs font-medium text-gray-900 shadow-sm transition-all duration-300 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50 hover:border-gray-400 hover:shadow-md"
                                 value={eta}
                                 onChange={(e) => setEtaChoice((prev) => ({ ...prev, [order.order.id]: Number(e.target.value) }))}
                                 disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
@@ -375,7 +375,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                               <Button
                                 size="sm"
                                 variant="default"
-                                className="relative h-10 sm:h-9 text-xs font-semibold transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none overflow-hidden bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white border-0"
+                                className="relative h-10 sm:h-9 text-xs font-semibold transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white border-0 font-bold"
                                 disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
                                 onClick={() => handleUpdate(order.order.id, 'Preparing', eta)}
                               >
