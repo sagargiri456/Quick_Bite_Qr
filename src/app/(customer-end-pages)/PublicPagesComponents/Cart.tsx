@@ -29,6 +29,7 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
   // Refs to track component state and prevent memory leaks
   const isMountedRef = useRef(true);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isProcessingRef = useRef(false); // Prevent multiple clicks
 
   // Cleanup on unmount
   useEffect(() => {
@@ -88,11 +89,18 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
 
 
   const handlePayOnTable = async () => {
+    // Prevent multiple clicks
+    if (isProcessingRef.current || isLoading === 'table' || orderSuccess) {
+      return;
+    }
+
     if (items.length === 0) {
       setErrorMessage('Your cart is empty.');
       return;
     }
 
+    // Set processing flag immediately to prevent double clicks
+    isProcessingRef.current = true;
     setIsLoading('table');
     setErrorMessage(null);
 
@@ -107,7 +115,10 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
       if (data?.success && data?.trackCode) {
         setOrderSuccess(true);
         clearCart();
-        router.push(`/restaurant/${restaurantSlug}/orders/${data.trackCode}`);
+        // Small delay to show success state before redirect
+        setTimeout(() => {
+          router.push(`/restaurant/${restaurantSlug}/orders/${data.trackCode}`);
+        }, 500);
       } else {
         throw new Error(data?.error || 'Failed to place postpaid order.');
       }
@@ -118,6 +129,8 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
       
       console.error('Pay on table error:', error);
       safeSetState(() => setErrorMessage(errorMessage));
+      // Reset processing flag on error so user can retry
+      isProcessingRef.current = false;
     } finally {
       safeSetState(() => setIsLoading(null));
     }
@@ -137,11 +150,12 @@ export default function Cart({ isOpen, onClose, restaurantId, tableNumber, resta
         setOrderSuccess(false);
         setErrorMessage(null);
         setIsLoading(null);
+        isProcessingRef.current = false; // Reset processing flag
       }
     }, 300);
   };
 
-  const disabled = items.length === 0 || !!isLoading || orderSuccess;
+  const disabled = items.length === 0 || !!isLoading || orderSuccess || isProcessingRef.current;
 
   return (
     <>

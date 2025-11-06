@@ -59,6 +59,7 @@ export function useMenuItems() {
       setMenuItems(prev => prev.filter(item => item.id !== id));
     } catch (err) {
       console.error("Failed to delete item:", err);
+      throw err; // Re-throw error so calling component can handle it
     }
   };
 

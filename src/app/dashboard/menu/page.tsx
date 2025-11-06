@@ -7,21 +7,32 @@ import { useMenuItems } from '@/lib/hooks/useMenuItems';
 import { MenuItem } from '@/types/menu';
 import MenuItemCard from '@/components/menu/MenuItemCard';
 import DeleteConfirmation from '@/components/menu/DeleteConfirmation';
+import { toast } from 'sonner';
 
 export default function MenuPage() {
     const { menuItems, loading, error, deleteMenuItem } = useMenuItems();
     const [itemToDelete, setItemToDelete] = useState<MenuItem | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const searchedItems = menuItems.filter(item =>
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchQuery.toLowerCase())
+        item.description?.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     const handleDelete = async () => {
-        if (itemToDelete) {
+        if (!itemToDelete || isDeleting) return;
+        
+        setIsDeleting(true);
+        try {
             await deleteMenuItem(itemToDelete.id);
+            toast.success(`"${itemToDelete.name}" was deleted successfully.`);
             setItemToDelete(null);
+        } catch (error) {
+            console.error('Delete error:', error);
+            toast.error('Failed to delete the item. Please try again.');
+        } finally {
+            setIsDeleting(false);
         }
     };
     const averagePrice = menuItems.length > 0
@@ -125,9 +136,14 @@ export default function MenuPage() {
 
             <DeleteConfirmation
                 isOpen={!!itemToDelete}
-                onClose={() => setItemToDelete(null)}
+                onClose={() => {
+                    if (!isDeleting) {
+                        setItemToDelete(null);
+                    }
+                }}
                 onConfirm={handleDelete}
                 itemName={itemToDelete?.name || ''}
+                isDeleting={isDeleting}
             />
         </div>
     );

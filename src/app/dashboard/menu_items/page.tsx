@@ -21,6 +21,7 @@ export default function MenuItemsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<MenuItem | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const filteredItems = useMemo(() => {
     return menuItems.filter((item) =>
@@ -35,15 +36,17 @@ export default function MenuItemsPage() {
   };
 
   const confirmDelete = async () => {
-    if (!itemToDelete) return;
+    if (!itemToDelete || isDeleting) return;
+    setIsDeleting(true);
     try {
       await deleteMenuItem(itemToDelete.id);
       toast.success(`"${itemToDelete.name}" was deleted successfully.`);
+      setDeleteModalOpen(false);
+      setItemToDelete(null);
     } catch {
       toast.error("Failed to delete the item.");
     } finally {
-      setDeleteModalOpen(false);
-      setItemToDelete(null);
+      setIsDeleting(false);
     }
   };
 
@@ -84,7 +87,18 @@ export default function MenuItemsPage() {
           )}
         </div>
       </div>
-      <DeleteConfirmation isOpen={isDeleteModalOpen} onClose={() => setDeleteModalOpen(false)} onConfirm={confirmDelete} itemName={itemToDelete?.name || ""} />
+      <DeleteConfirmation 
+        isOpen={isDeleteModalOpen} 
+        onClose={() => {
+          if (!isDeleting) {
+            setDeleteModalOpen(false);
+            setItemToDelete(null);
+          }
+        }} 
+        onConfirm={confirmDelete} 
+        itemName={itemToDelete?.name || ""}
+        isDeleting={isDeleting}
+      />
     </>
   );
 }
