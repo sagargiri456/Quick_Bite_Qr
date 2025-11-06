@@ -54,17 +54,19 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 
     try {
       await setOrderStatus(orderId, status, eta ?? null);
+      // Clear updating state immediately so button becomes enabled
+      setUpdatingId(null);
+      processingOrdersRef.current.delete(orderId);
+      
+      // Then refresh the order data
       await fetchLiveOrders();
     } catch (e: unknown) {
       console.error('[update status]', e);
       const errorMessage = e instanceof Error ? e.message : 'Failed to update status';
       alert(errorMessage);
-    } finally {
+      // Clear state on error too
       setUpdatingId(null);
-      // Remove from processing set after a short delay to prevent rapid re-clicks
-      setTimeout(() => {
-        processingOrdersRef.current.delete(orderId);
-      }, 500);
+      processingOrdersRef.current.delete(orderId);
     }
   };
 
