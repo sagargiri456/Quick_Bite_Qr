@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -40,33 +40,18 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 }) => {
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [etaChoice, setEtaChoice] = useState<Record<string, number>>({});
-  const processingOrdersRef = useRef<Set<string>>(new Set()); // Track orders being processed
 
   const handleUpdate = async (orderId: string, status: OrderItemStatus, eta?: number | null) => {
-    // Prevent multiple clicks on the same order
-    if (processingOrdersRef.current.has(orderId)) {
-      return;
-    }
-
-    // Mark order as processing immediately
-    processingOrdersRef.current.add(orderId);
-    setUpdatingId(orderId);
-
     try {
+      setUpdatingId(orderId);
       await setOrderStatus(orderId, status, eta ?? null);
-      // Clear updating state immediately so button becomes enabled
-      setUpdatingId(null);
-      processingOrdersRef.current.delete(orderId);
-      
-      // Then refresh the order data
       await fetchLiveOrders();
     } catch (e: unknown) {
       console.error('[update status]', e);
       const errorMessage = e instanceof Error ? e.message : 'Failed to update status';
       alert(errorMessage);
-      // Clear state on error too
+    } finally {
       setUpdatingId(null);
-      processingOrdersRef.current.delete(orderId);
     }
   };
 
@@ -231,10 +216,10 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                   <Card key={order.id} className="group overflow-hidden border border-gray-200 bg-white hover:shadow-lg transition-all duration-300 relative">
                     <div className={cn(
                       "absolute top-0 left-0 h-2 w-full rounded-t-lg",
-                      order.status === 'Pending' ? 'bg-gradient-to-r from-amber-400 to-amber-500' : 
-                      order.status === 'Confirmed' ? 'bg-gradient-to-r from-slate-400 to-slate-500' :
-                      order.status === 'Preparing' ? 'bg-gradient-to-r from-purple-400 to-purple-500' :
-                      order.status === 'Serve' ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' : 'bg-gradient-to-r from-red-400 to-red-500'
+                      order.status === 'Pending' ? 'bg-amber-500' : 
+                      order.status === 'Confirmed' ? 'bg-slate-500' :
+                      order.status === 'Preparing' ? 'bg-purple-500' :
+                      order.status === 'Serve' ? 'bg-emerald-500' : 'bg-red-500'
                     )} />
                     
                     <CardHeader className="pb-3 sm:pb-4 relative z-10">
@@ -267,11 +252,11 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                             variant={getStatusVariant(order.status)} 
                             className={cn(
                               "px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold flex-shrink-0 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-fit",
-                              order.status === 'Pending' && 'bg-gradient-to-r from-amber-100 to-amber-200 text-amber-800 border border-amber-200',
-                              order.status === 'Confirmed' && 'bg-gradient-to-r from-slate-100 to-slate-200 text-slate-800 border border-slate-200',
-                              order.status === 'Preparing' && 'bg-gradient-to-r from-purple-100 to-purple-200 text-purple-800 border border-purple-200',
-                              order.status === 'Serve' && 'bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-800 border border-emerald-200',
-                              order.status === 'Cancelled' && 'bg-gradient-to-r from-red-100 to-red-200 text-red-800 border border-red-200',
+                              order.status === 'Pending' && 'bg-amber-100 text-amber-800 border border-amber-200',
+                              order.status === 'Confirmed' && 'bg-slate-100 text-slate-800 border border-slate-200',
+                              order.status === 'Preparing' && 'bg-purple-100 text-purple-800 border border-purple-200',
+                              order.status === 'Serve' && 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+                              order.status === 'Cancelled' && 'bg-red-100 text-red-800 border border-red-200',
                               "group-hover:scale-105"
                             )}
                           >
@@ -333,114 +318,129 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                       </div>
 
                       {/* Enhanced Order Actions */}
-                      <div className="mt-4 sm:mt-6 pt-4 border-t border-gradient-to-r from-transparent via-border to-transparent">
+                      <div className="mt-4 sm:mt-6 pt-4 border-t border-gray-200">
                         <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
-                          {/* Confirm Order Button - Only show for Pending status */}
-                          {order.status === 'Pending' && (
+                          <Button
+                            size="sm"
+                            variant={order.status === 'Pending' ? 'default' : 'outline'}
+                            className={cn(
+                              "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                              order.status === 'Pending' 
+                                ? "bg-indigo-600 hover:bg-indigo-700 text-white border-0" 
+                                : "bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700 disabled:bg-indigo-700 disabled:text-white disabled:border-indigo-700"
+                            )}
+                            disabled={isUpdating || order.status !== 'Pending'}
+                            onClick={() => handleUpdate(order.order.id, 'Confirmed')}
+                          >
+                            {isUpdating && order.status === 'Pending' ? (
+                              <div className="flex items-center gap-2">
+                                <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                Updating...
+                              </div>
+                            ) : (
+                              <div className="flex items-center gap-1.5">
+                                <CheckCircle className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">Confirm Order</span>
+                                <span className="sm:hidden">Confirm</span>
+                              </div>
+                            )}
+                          </Button>
+
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2">
+                            <select
+                              className={cn(
+                                "h-10 sm:h-9 rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-gray-900 transition-colors flex-1 sm:flex-none",
+                                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary",
+                                "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:text-gray-500",
+                                "hover:border-slate-400"
+                              )}
+                              value={eta}
+                              onChange={(e) => setEtaChoice((prev) => ({ ...prev, [order.order.id]: Number(e.target.value) }))}
+                              disabled={isUpdating || (order.status !== 'Pending' && order.status !== 'Confirmed')}
+                            >
+                              {ETA_PRESETS.map((m) => (
+                                <option key={m} value={m} className="text-sm">
+                                  {m} min{m > 1 ? 's' : ''}
+                                </option>
+                              ))}
+                            </select>
                             <Button
                               size="sm"
-                              variant="default"
-                              className="relative h-10 sm:h-9 text-xs font-semibold transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none overflow-hidden bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white border-0"
-                              disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
-                              onClick={() => handleUpdate(order.order.id, 'Confirmed')}
+                              variant={order.status === 'Preparing' ? 'default' : 'outline'}
+                              className={cn(
+                                "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                                order.status === 'Preparing' 
+                                  ? "bg-purple-600 hover:bg-purple-700 text-white border-0" 
+                                  : "bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-700 disabled:bg-purple-700 disabled:text-white disabled:border-purple-700"
+                              )}
+                              disabled={isUpdating || (order.status !== 'Pending' && order.status !== 'Confirmed')}
+                              onClick={() => handleUpdate(order.order.id, 'Preparing', eta)}
                             >
-                              {isUpdating && order.status === 'Pending' ? (
-                                <div className="relative z-10 flex items-center gap-2">
+                              {isUpdating && order.status === 'Confirmed' ? (
+                                <div className="flex items-center gap-2">
                                   <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                                   Updating...
                                 </div>
                               ) : (
-                                <div className="relative z-10 flex items-center gap-1.5">
-                                  <CheckCircle className="h-3.5 w-3.5" />
-                                  <span className="hidden sm:inline">Confirm Order</span>
-                                  <span className="sm:hidden">Confirm</span>
+                                <div className="flex items-center gap-1.5">
+                                  <ChefHat className="h-3.5 w-3.5" />
+                                  <span className="hidden sm:inline">Start Preparing ({eta}m)</span>
+                                  <span className="sm:hidden">Preparing ({eta}m)</span>
                                 </div>
                               )}
                             </Button>
-                          )}
+                          </div>
 
-                          {/* Start Preparing Button - Only show for Confirmed status */}
-                          {order.status === 'Confirmed' && (
-                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2">
-                              <select
-                                className="h-10 sm:h-9 rounded-lg border-2 border-gray-300 bg-white px-3 py-1 text-xs font-medium text-gray-900 shadow-sm transition-all duration-300 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/20 focus-visible:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50 hover:border-gray-400 hover:shadow-md"
-                                value={eta}
-                                onChange={(e) => setEtaChoice((prev) => ({ ...prev, [order.order.id]: Number(e.target.value) }))}
-                                disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
-                              >
-                                {ETA_PRESETS.map((m) => (
-                                  <option key={m} value={m} className="text-sm">
-                                    {m} min{m > 1 ? 's' : ''}
-                                  </option>
-                                ))}
-                              </select>
-                              <Button
-                                size="sm"
-                                variant="default"
-                                className="relative h-10 sm:h-9 text-xs font-semibold transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none overflow-hidden bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white border-0 font-bold"
-                                disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
-                                onClick={() => handleUpdate(order.order.id, 'Preparing', eta)}
-                              >
-                                {isUpdating && order.status === 'Confirmed' ? (
-                                  <div className="relative z-10 flex items-center gap-2">
-                                    <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                    Updating...
-                                  </div>
-                                ) : (
-                                  <div className="relative z-10 flex items-center gap-1.5">
-                                    <ChefHat className="h-3.5 w-3.5" />
-                                    <span className="hidden sm:inline">Start Preparing ({eta}m)</span>
-                                    <span className="sm:hidden">Preparing ({eta}m)</span>
-                                  </div>
-                                )}
-                              </Button>
-                            </div>
-                          )}
+                          <Button
+                            size="sm"
+                            variant={order.status === 'Serve' ? 'default' : 'outline'}
+                            className={cn(
+                              "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                              order.status === 'Serve' 
+                                ? "bg-emerald-600 hover:bg-emerald-700 text-white border-0" 
+                                : "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-700 disabled:bg-emerald-700 disabled:text-white disabled:border-emerald-700"
+                            )}
+                            disabled={isUpdating || order.status !== 'Preparing'}
+                            onClick={() => handleUpdate(order.order.id, 'Serve')}
+                          >
+                            {isUpdating ? (
+                              <div className="flex items-center gap-2">
+                                <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                Updating...
+                              </div>
+                            ) : (
+                              <div className="flex items-center gap-1.5">
+                                <Package className="h-3.5 w-3.5" />
+                                <span className="hidden sm:inline">Mark as Serve</span>
+                                <span className="sm:hidden">Serve</span>
+                              </div>
+                            )}
+                          </Button>
 
-                          {/* Mark as Serve Button - Only show for Preparing status */}
-                          {order.status === 'Preparing' && (
-                            <Button
-                              size="sm"
-                              variant="default"
-                              className="relative h-10 sm:h-9 text-xs font-semibold transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none overflow-hidden bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white border-0"
-                              disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
-                              onClick={() => handleUpdate(order.order.id, 'Serve')}
-                            >
-                              {isUpdating ? (
-                                <div className="relative z-10 flex items-center gap-2">
-                                  <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                  Updating...
-                                </div>
-                              ) : (
-                                <div className="relative z-10 flex items-center gap-1.5">
-                                  <Package className="h-3.5 w-3.5" />
-                                  <span className="hidden sm:inline">Mark as Serve</span>
-                                  <span className="sm:hidden">Serve</span>
-                                </div>
-                              )}
-                            </Button>
-                          )}
-
-                          {/* Cancel Button - Show for Pending, Confirmed, and Preparing (not for Serve or Cancelled) */}
-                          {order.status !== 'Serve' && order.status !== 'Cancelled' && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-10 sm:h-9 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-all duration-300 rounded-lg shadow-sm hover:shadow-md flex-1 sm:flex-none sm:ml-auto disabled:opacity-100 disabled:bg-rose-700 disabled:text-white disabled:border-rose-700"
-                              disabled={isUpdating || processingOrdersRef.current.has(order.order.id)}
-                              onClick={() => {
-                                if (confirm('Are you sure you want to cancel this order?')) {
-                                  handleUpdate(order.order.id, 'Cancelled');
-                                }
-                              }}
-                            >
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-10 sm:h-9 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-colors rounded-lg flex-1 sm:flex-none sm:ml-auto disabled:bg-rose-700 disabled:text-white disabled:border-rose-700"
+                            disabled={isUpdating || order.status === 'Serve' || order.status === 'Cancelled'}
+                            onClick={() => {
+                              if (confirm('Are you sure you want to cancel this order?')) {
+                                handleUpdate(order.order.id, 'Cancelled');
+                              }
+                            }}
+                          >
+                            {order.status === 'Cancelled' ? (
+                              <div className="flex items-center gap-1.5">
+                                <XCircle className="h-3.5 w-3.5" />
+                                Cancelled
+                              </div>
+                            ) : (
                               <div className="flex items-center gap-1.5">
                                 <XCircle className="h-3.5 w-3.5" />
                                 <span className="hidden sm:inline">Cancel Order</span>
                                 <span className="sm:hidden">Cancel</span>
                               </div>
-                            </Button>
-                          )}
+                            )}
+                          </Button>
                         </div>
                       </div>
                     </CardContent>
