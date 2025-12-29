@@ -20,6 +20,8 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [isHelpModalOpen, setIsHelpModalOpen] = useState(false);
+  const [faqExpanded, setFaqExpanded] = useState<boolean[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
 
 
 
@@ -79,7 +81,13 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-
+  useEffect(() => {
+    setFaqExpanded(new Array(4).fill(false));
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const staggerContainer = {
     initial: {},
@@ -554,13 +562,13 @@ export default function Home() {
             transition={{ duration: 0.5 }}
             className="mb-8 sm:mb-10"
           >
-            <div className="grid grid-cols-3 sm:grid-cols-3 gap-2 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
               {[
                 { k: 'Faster Table Turns', v: '40%', note: 'average improvement' },
                 { k: 'Higher Order Value', v: '+25%', note: 'vs. paper menus' },
                 { k: 'Paper & Print Cost', v: '₹0', note: 'go fully digital' },
               ].map((m, i) => (
-                <div key={i} className="bg-gradient-to-r from-slate-50 to-white border border-slate-200 rounded-lg sm:rounded-xl p-2.5 sm:p-5 flex items-center justify-between">
+                <div key={i} className={`bg-gradient-to-r from-slate-50 to-white border border-slate-200 rounded-lg sm:rounded-xl p-2.5 sm:p-5 flex items-center justify-between ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}>
                   <div className="text-xs sm:text-base font-semibold text-slate-800">{m.k}</div>
                   <div className="text-right">
                     <div className="text-base sm:text-2xl lg:text-xl font-bold text-slate-900">{m.v}</div>
@@ -621,7 +629,7 @@ export default function Home() {
                   transition={{ duration: 0.4, delay: 0.1 }}
                   whileHover={{ y: -8, scale: 1.03 }}
                 >
-                  <div className="toolbar-card three-d card-delay-1 seq-1 relative h-full flex flex-col gap-2 sm:gap-4 md:gap-4 lg:gap-3 p-3 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-sky-200 to-cyan-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-sky-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
+                  <div className="toolbar-card three-d card-delay-1 seq-1 relative h-full flex flex-col gap-2.5 sm:gap-4 md:gap-4 lg:gap-3 p-3.5 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-sky-200 to-cyan-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-sky-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
                     {/* Enhanced decorative elements */}
                     <div className="absolute top-0 right-0 w-24 sm:w-28 md:w-32 h-24 sm:h-28 md:h-32 bg-white/30 rounded-full blur-2xl -mr-8 sm:-mr-10 -mt-8 sm:-mt-10 opacity-70"></div>
                     <div className="absolute bottom-0 left-0 w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 bg-sky-400/40 rounded-full blur-xl -ml-6 sm:-ml-8 -mb-6 sm:-mb-8"></div>
@@ -646,7 +654,7 @@ export default function Home() {
                       <Link 
                         href="/login?next=%2Fdashboard%2Ftables" 
                         aria-label="Generate QR codes" 
-                        className="inline-flex items-center justify-between w-full px-4 sm:px-5 lg:px-3 lg:py-2 py-2.5 sm:py-3 rounded-lg sm:rounded-xl bg-sky-600/90 text-white text-sm sm:text-base lg:text-sm font-medium hover:bg-sky-700 transition-all duration-300 group-hover:shadow-md"
+                         className="inline-flex items-center justify-between w-full px-2 sm:px-5 lg:px-3 lg:py-2 py-1.5 sm:py-3 rounded-md sm:rounded-xl bg-sky-600/90 text-white text-[8px] sm:text-base lg:text-sm font-medium hover:bg-sky-700 transition-all duration-300 group-hover:shadow-md"
                       >
                         <span>Create QR Codes</span>
                         <motion.span 
@@ -654,7 +662,7 @@ export default function Home() {
                           whileHover={{ x: 4 }}
                           transition={{ type: "spring", stiffness: 400 }}
                         >
-                          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                          <ChevronRight className="w-3 h-3 sm:w-5 sm:h-5" />
                         </motion.span>
                       </Link>
                     </div>
@@ -670,7 +678,7 @@ export default function Home() {
                   transition={{ duration: 0.4, delay: 0.2 }}
                   whileHover={{ y: -8, scale: 1.03 }}
                 >
-                  <div className="toolbar-card three-d card-delay-2 seq-2 relative h-full flex flex-col gap-2 sm:gap-4 md:gap-4 lg:gap-3 p-3 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-emerald-200 to-teal-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-emerald-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
+                  <div className="toolbar-card three-d card-delay-2 seq-2 relative h-full flex flex-col gap-2.5 sm:gap-4 md:gap-4 lg:gap-3 p-3.5 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-emerald-200 to-teal-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-emerald-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
                     {/* Enhanced decorative elements */}
                     <div className="absolute top-0 right-0 w-24 sm:w-28 md:w-32 h-24 sm:h-28 md:h-32 bg-white/30 rounded-full blur-2xl -mr-8 sm:-mr-10 -mt-8 sm:-mt-10 opacity-70"></div>
                     <div className="absolute bottom-0 left-0 w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 bg-emerald-400/40 rounded-full blur-xl -ml-6 sm:-ml-8 -mb-6 sm:-mb-8"></div>
@@ -695,7 +703,7 @@ export default function Home() {
                       <Link 
                         href="/login?next=%2Fdashboard%2Fmenu" 
                         aria-label="Add menu items" 
-                        className="inline-flex items-center justify-between w-full px-3 sm:px-5 lg:px-3 lg:py-2 py-2 sm:py-3 rounded-md sm:rounded-xl bg-emerald-600/90 text-white text-xs sm:text-base lg:text-sm font-medium hover:bg-emerald-700 transition-all duration-300 group-hover:shadow-md"
+                         className="inline-flex items-center justify-between w-full px-2 sm:px-5 lg:px-3 lg:py-2 py-1.5 sm:py-3 rounded-md sm:rounded-xl bg-emerald-600/90 text-white text-[8px] sm:text-base lg:text-sm font-medium hover:bg-emerald-700 transition-all duration-300 group-hover:shadow-md"
                       >
                         <span>Edit Menu Items</span>
                         <motion.span 
@@ -703,7 +711,7 @@ export default function Home() {
                           whileHover={{ x: 4 }}
                           transition={{ type: "spring", stiffness: 400 }}
                         >
-                          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                          <ChevronRight className="w-3 h-3 sm:w-5 sm:h-5" />
                         </motion.span>
                       </Link>
                     </div>
@@ -719,7 +727,7 @@ export default function Home() {
                   transition={{ duration: 0.4, delay: 0.3 }}
                   whileHover={{ y: -8, scale: 1.03 }}
                 >
-                  <div className="toolbar-card three-d card-delay-3 seq-3 relative h-full flex flex-col gap-2 sm:gap-4 md:gap-4 lg:gap-3 p-3 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-fuchsia-200 to-violet-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-fuchsia-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
+                  <div className="toolbar-card three-d card-delay-3 seq-3 relative h-full flex flex-col gap-2.5 sm:gap-4 md:gap-4 lg:gap-3 p-3.5 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-br from-fuchsia-200 to-violet-300 text-slate-900 transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-fuchsia-400 focus-within:ring-offset-2 focus-within:ring-offset-white overflow-hidden">
                     {/* Enhanced decorative elements */}
                     <div className="absolute top-0 right-0 w-24 sm:w-28 md:w-32 h-24 sm:h-28 md:h-32 bg-white/30 rounded-full blur-2xl -mr-8 sm:-mr-10 -mt-8 sm:-mt-10 opacity-70"></div>
                     <div className="absolute bottom-0 left-0 w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 bg-fuchsia-400/40 rounded-full blur-xl -ml-6 sm:-ml-8 -mb-6 sm:-mb-8"></div>
@@ -744,7 +752,7 @@ export default function Home() {
                       <Link 
                         href="/login?next=%2Fdashboard%2Forders" 
                         aria-label="View live orders" 
-                        className="inline-flex items-center justify-between w-full px-3 sm:px-5 lg:px-3 lg:py-2 py-2 sm:py-3 rounded-md sm:rounded-xl bg-fuchsia-600/90 text-white text-xs sm:text-base lg:text-sm font-medium hover:bg-fuchsia-700 transition-all duration-300 group-hover:shadow-md"
+                         className="inline-flex items-center justify-between w-full px-2 sm:px-5 lg:px-3 lg:py-2 py-1.5 sm:py-3 rounded-md sm:rounded-xl bg-fuchsia-600/90 text-white text-[8px] sm:text-base lg:text-sm font-medium hover:bg-fuchsia-700 transition-all duration-300 group-hover:shadow-md"
                       >
                         <span>View Live Orders</span>
                         <motion.span 
@@ -752,7 +760,7 @@ export default function Home() {
                           whileHover={{ x: 4 }}
                           transition={{ type: "spring", stiffness: 400 }}
                         >
-                          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                          <ChevronRight className="w-3 h-3 sm:w-5 sm:h-5" />
                         </motion.span>
                       </Link>
                     </div>
@@ -768,7 +776,7 @@ export default function Home() {
                   transition={{ duration: 0.4, delay: 0.4 }}
                   whileHover={{ y: -8, scale: 1.03 }}
                 >
-                  <div className="toolbar-card three-d card-delay-4 seq-4 relative h-full flex flex-col gap-2 sm:gap-4 md:gap-4 lg:gap-3 p-3 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-r from-blue-600 to-indigo-600 text-white transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-white/60 focus-within:ring-offset-2 focus-within:ring-offset-blue-600 overflow-hidden">
+                  <div className="toolbar-card three-d card-delay-4 seq-4 relative h-full flex flex-col gap-2.5 sm:gap-4 md:gap-4 lg:gap-3 p-3.5 sm:p-6 md:p-7 lg:p-4 rounded-lg sm:rounded-2xl md:rounded-[1.5rem] bg-gradient-to-r from-blue-600 to-indigo-600 text-white transition-all duration-300 shadow-lg hover:shadow-2xl focus-within:ring-2 focus-within:ring-white/60 focus-within:ring-offset-2 focus-within:ring-offset-blue-600 overflow-hidden">
                     {/* Enhanced decorative elements */}
                     <div className="absolute top-0 right-0 w-24 sm:w-28 md:w-32 h-24 sm:h-28 md:h-32 bg-white/20 rounded-full blur-2xl -mr-8 sm:-mr-10 -mt-8 sm:-mt-10"></div>
                     <div className="absolute bottom-0 left-0 w-16 sm:w-20 md:w-24 h-16 sm:h-20 md:h-24 bg-indigo-300/30 rounded-full blur-xl -ml-6 sm:-ml-8 -mb-6 sm:-mb-8"></div>
@@ -793,7 +801,7 @@ export default function Home() {
                       <Link 
                         href="/login?next=%2Fdashboard" 
                         aria-label="Open dashboard" 
-                        className="inline-flex items-center justify-between w-full px-3 sm:px-5 lg:px-3 lg:py-2 py-2 sm:py-3 rounded-md sm:rounded-xl bg-white/20 text-white text-xs sm:text-base lg:text-sm font-medium hover:bg-white/30 transition-all duration-300 group-hover:shadow-md"
+                         className="inline-flex items-center justify-between w-full px-2 sm:px-5 lg:px-3 lg:py-2 py-1.5 sm:py-3 rounded-md sm:rounded-xl bg-white/20 text-white text-[8px] sm:text-base lg:text-sm font-medium hover:bg-white/30 transition-all duration-300 group-hover:shadow-md"
                       >
                         <span>Open Dashboard</span>
                         <motion.span 
@@ -801,7 +809,7 @@ export default function Home() {
                           whileHover={{ x: 4 }}
                           transition={{ type: "spring", stiffness: 400 }}
                         >
-                          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                          <ChevronRight className="w-3 h-3 sm:w-5 sm:h-5" />
                         </motion.span>
                       </Link>
                     </div>
@@ -1377,7 +1385,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-12 sm:mt-16 lg:mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8"
+            className="mt-12 sm:mt-16 lg:mt-20 grid grid-cols-3 sm:grid-cols-3 gap-6 sm:gap-8"
           >
             <div className="text-center">
               <div className="text-2xl sm:text-3xl lg:text-3xl font-bold text-slate-900 mb-1 sm:mb-2">50+</div>
@@ -1488,14 +1496,17 @@ export default function Home() {
                           {faq.category}
                         </span>
                       </div>
-                      <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                      <p className={`text-slate-600 leading-relaxed text-sm sm:text-base ${isMobile ? (faqExpanded[idx] ? 'block' : 'hidden') : 'block'}`}>
                         {faq.answer}
                       </p>
                     </div>
                     
                     {/* Expand Icon */}
-                    <div className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 bg-slate-100 rounded-lg flex items-center justify-center group-hover:bg-slate-200 transition-colors duration-300">
-                      <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-slate-700 transition-colors" />
+                    <div
+                      className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 bg-slate-100 rounded-lg flex items-center justify-center group-hover:bg-slate-200 transition-colors duration-300 cursor-pointer"
+                      onClick={isMobile ? () => setFaqExpanded(prev => prev.map((e, i) => i === idx ? !e : e)) : undefined}
+                    >
+                      <ChevronRight className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500 group-hover:text-slate-700 transition-all duration-300 ${isMobile && faqExpanded[idx] ? 'rotate-90' : ''}`} />
                     </div>
                   </div>
                 </div>
@@ -1585,8 +1596,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-gradient-to-b from-slate-900 to-slate-950 text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1 md:col-span-2">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="col-span-2 md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <Image 
                   src="/favicon.ico" 
