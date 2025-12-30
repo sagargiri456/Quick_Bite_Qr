@@ -181,8 +181,8 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
         </Card>
       </div>
 
-      {/* Enhanced Tabs */}
-      <Tabs value={activeStatus} onValueChange={(v)=>setActiveStatus(v as OrderItemStatus|'All')} className="w-full">
+        {/* Enhanced Tabs */}
+          <Tabs value={activeStatus} onValueChange={(v)=>setActiveStatus(v as OrderItemStatus|'All')} className="w-full sticky top-0 z-50 bg-white border-b border-gray-200 pb-2">
         <TabsList className="w-full flex overflow-x-auto mb-6 sm:mb-10 bg-slate-50 p-1 sm:p-1.5 rounded-lg sm:rounded-xl border border-slate-200 shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <TabsTrigger value="All" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[60px] sm:min-w-[90px] data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
             <span className="truncate">All</span>
@@ -510,8 +510,8 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
             </div>
           )}
         </div>
-      </Tabs>
-    </div>
+        </Tabs>
+     </div>
   );
 };
 

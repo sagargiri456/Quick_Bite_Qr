@@ -124,21 +124,21 @@ const OrderStatsCards: React.FC = () => {
               <p className="text-sm font-semibold text-gray-600 flex items-center gap-2">
                 Live Orders
               </p>
-              {loading ? (
-                <div className="h-9 w-20 bg-gray-200 animate-pulse rounded"></div>
-              ) : (
-                <p className="text-3xl font-bold text-gray-900">{stats.activeOrders}</p>
-              )}
+               {loading ? (
+                 <div className="h-9 w-20 bg-gray-200 animate-pulse rounded"></div>
+               ) : (
+                 <p className="text-2xl md:text-3xl font-bold text-gray-900">{stats.activeOrders}</p>
+               )}
               <p className="text-xs text-gray-500 font-medium">Real-time monitoring</p>
             </div>
             <div className="p-4 rounded-2xl bg-blue-50">
-              <Image
-                src="/clock.png"
-                alt="Live orders"
-                width={28}
-                height={28}
-                className="h-7 w-7"
-              />
+               <Image
+                 src="/clock.png"
+                 alt="Live orders"
+                 width={24}
+                 height={24}
+                 className="h-6 w-6 md:h-7 md:w-7"
+               />
             </div>
           </div>
         </CardContent>
@@ -158,21 +158,21 @@ const OrderStatsCards: React.FC = () => {
               <p className="text-sm font-semibold text-gray-600 flex items-center gap-2">
                 Order History
               </p>
-              {loading ? (
-                <div className="h-9 w-20 bg-gray-200 animate-pulse rounded"></div>
-              ) : (
-                <p className="text-3xl font-bold text-gray-900">{stats.completedOrders}</p>
-              )}
+               {loading ? (
+                 <div className="h-9 w-20 bg-gray-200 animate-pulse rounded"></div>
+               ) : (
+                 <p className="text-2xl md:text-3xl font-bold text-gray-900">{stats.completedOrders}</p>
+               )}
               <p className="text-xs text-gray-500 font-medium">Historical data</p>
             </div>
             <div className="p-4 rounded-2xl bg-green-50">
-              <Image
-                src="/history.png"
-                alt="Order history"
-                width={28}
-                height={28}
-                className="h-7 w-7"
-              />
+               <Image
+                 src="/history.png"
+                 alt="Order history"
+                 width={24}
+                 height={24}
+                 className="h-6 w-6 md:h-7 md:w-7"
+               />
             </div>
           </div>
         </CardContent>
@@ -194,21 +194,21 @@ const OrderStatsCards: React.FC = () => {
               {loading ? (
                 <div className="h-9 w-20 bg-gray-200 animate-pulse rounded"></div>
               ) : (
-                <div className="space-y-1">
-                  <p className="text-2xl font-bold text-gray-900">{formatCurrency(stats.todayRevenue)}</p>
-                  <p className="text-sm text-gray-600">{stats.todayOrders} orders today</p>
-                </div>
+                 <div className="space-y-1">
+                   <p className="text-xl md:text-2xl font-bold text-gray-900">{formatCurrency(stats.todayRevenue)}</p>
+                   <p className="text-xs md:text-sm text-gray-600">{stats.todayOrders} orders today</p>
+                 </div>
               )}
               <p className="text-xs text-gray-500 font-medium">Live analytics</p>
             </div>
             <div className="p-4 rounded-2xl bg-purple-50">
-              <Image
-                src="/market-research.png"
-                alt="Performance"
-                width={28}
-                height={28}
-                className="h-7 w-7"
-              />
+               <Image
+                 src="/market-research.png"
+                 alt="Performance"
+                 width={24}
+                 height={24}
+                 className="h-6 w-6 md:h-7 md:w-7"
+               />
             </div>
           </div>
         </CardContent>
