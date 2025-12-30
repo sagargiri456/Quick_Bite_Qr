@@ -121,52 +121,52 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
       )}
 
       {/* Enhanced Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300">
-          <CardHeader className="pb-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
+          <CardHeader className="pb-2 p-3">
             <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-gray-50">
+              <div className="p-1.5 bg-gray-50">
                 <Package className="h-4 w-4 text-gray-600" />
               </div>
               Total Orders
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-4xl font-bold text-gray-900">
+          <CardContent className="p-3 pt-0">
+            <div className="text-2xl font-bold text-gray-900">
               {liveOrders?.length || 0}
             </div>
             <p className="text-sm text-gray-500 mt-2">All time orders</p>
           </CardContent>
         </Card>
         
-        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300">
-          <CardHeader className="pb-3">
+        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
+          <CardHeader className="pb-2 p-3">
             <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-yellow-50">
+              <div className="p-1.5 bg-yellow-50">
                 <Clock className="h-4 w-4 text-yellow-600" />
               </div>
               Pending
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-yellow-600">
+          <CardContent className="p-3 pt-0">
+            <div className="text-2xl font-bold text-yellow-600">
               {liveOrders?.filter(o => o.status === 'Pending').length || 0}
             </div>
             <p className="text-sm text-gray-500 mt-2">Awaiting confirmation</p>
           </CardContent>
         </Card>
         
-        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300">
-          <CardHeader className="pb-3">
+        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
+          <CardHeader className="pb-2 p-3">
             <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-green-50">
+              <div className="p-1.5 bg-green-50">
                 <CreditCard className="h-4 w-4 text-green-600" />
               </div>
               Total Value
             </CardTitle>
           </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold text-green-600">
+          <CardContent className="p-3 pt-0">
+            <div className="text-2xl font-bold text-green-600">
               ₹{getTotalPrice(liveOrders).toFixed(2)}
             </div>
             <p className="text-sm text-gray-500 mt-2">Total revenue</p>
@@ -176,31 +176,31 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 
       {/* Enhanced Tabs */}
       <Tabs value={activeStatus} onValueChange={(v)=>setActiveStatus(v as OrderItemStatus|'All')} className="w-full">
-        <TabsList className="w-full flex overflow-x-auto pb-1 mb-8 sm:mb-10 bg-gray-100 p-1.5 rounded-lg border border-gray-200 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <TabsTrigger value="All" className="flex-1 min-w-[60px] sm:min-w-[80px] data-[state=active]:bg-white data-[state=active]:text-gray-900 data-[state=active]:font-semibold font-medium transition-all duration-300 rounded-md text-sm border border-transparent data-[state=active]:border-gray-200 h-9">
+        <TabsList className="w-full flex overflow-x-auto mb-8 sm:mb-10 bg-slate-50 p-1.5 rounded-xl border border-slate-200 shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <TabsTrigger value="All" className="px-5 py-2.5 min-w-[70px] sm:min-w-[90px] data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
             <span className="truncate">All</span>
           </TabsTrigger>
-          <TabsTrigger value="Pending" className="flex-1 min-w-[80px] sm:min-w-[100px] data-[state=active]:bg-yellow-50 data-[state=active]:text-yellow-700 data-[state=active]:border-yellow-200 font-medium transition-all duration-300 rounded-md text-sm border border-transparent h-9">
-            <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1" />
+          <TabsTrigger value="Pending" className="px-5 py-2.5 min-w-[90px] sm:min-w-[110px] data-[state=active]:bg-orange-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-2">
+              <Clock className="h-4 w-4" />
               <span className="truncate">Pending</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Confirmed" className="flex-1 min-w-[90px] sm:min-w-[110px] data-[state=active]:bg-blue-50 data-[state=active]:text-blue-700 data-[state=active]:border-blue-200 font-medium transition-all duration-300 rounded-md text-sm border border-transparent h-9">
-            <span className="flex items-center gap-1">
-              <CheckCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1" />
+          <TabsTrigger value="Confirmed" className="px-5 py-2.5 min-w-[100px] sm:min-w-[120px] data-[state=active]:bg-cyan-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4" />
               <span className="truncate">Confirmed</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Preparing" className="flex-1 min-w-[100px] sm:min-w-[120px] data-[state=active]:bg-purple-50 data-[state=active]:text-purple-700 data-[state=active]:border-purple-200 font-medium transition-all duration-300 rounded-md text-sm border border-transparent h-9">
-            <span className="flex items-center gap-1">
-              <ChefHat className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1" />
+          <TabsTrigger value="Preparing" className="px-5 py-2.5 min-w-[110px] sm:min-w-[130px] data-[state=active]:bg-pink-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-2">
+              <ChefHat className="h-4 w-4" />
               <span className="truncate">Preparing</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Serve" className="flex-1 min-w-[70px] sm:min-w-[90px] data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 data-[state=active]:shadow-md font-medium transition-all duration-300 rounded-lg text-[13px] sm:text-[14px] border border-transparent data-[state=active]:border-emerald-100 h-9 font-sans">
-            <span className="flex items-center gap-1">
-              <Package className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1" />
+          <TabsTrigger value="Serve" className="px-5 py-2.5 min-w-[80px] sm:min-w-[100px] data-[state=active]:bg-teal-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-2">
+              <Package className="h-4 w-4" />
               <span className="truncate">Serve</span>
             </span>
           </TabsTrigger>
