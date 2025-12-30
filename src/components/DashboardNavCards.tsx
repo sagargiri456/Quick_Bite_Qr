@@ -34,7 +34,7 @@ export function DashboardNavCards({ onClose }: DashboardNavCardsProps) {
   };
 
   return (
-    <div className="w-56 h-full bg-white/90 backdrop-blur-md rounded-none lg:rounded-2xl border border-gray-200 shadow-lg p-2 sm:p-3 flex flex-col gap-2 sm:gap-3 overflow-y-auto lg:overflow-y-hidden">
+    <div className="w-56 h-full bg-white/90 backdrop-blur-md rounded-none lg:rounded-none border border-gray-200 shadow-lg p-2 sm:p-3 flex flex-col gap-2 sm:gap-3 overflow-y-auto lg:overflow-y-hidden">
       {/* Home / Brand Card */}
       <Link
         href="/dashboard"
