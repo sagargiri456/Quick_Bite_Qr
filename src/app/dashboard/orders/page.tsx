@@ -13,9 +13,6 @@ export default function Orders() {
         {/* Enhanced Page header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 rounded-xl bg-white border border-gray-200 shadow-sm">
-              <Activity className="h-6 w-6 text-gray-700" />
-            </div>
             <div>
               <h1 className="text-3xl font-bold tracking-tight text-gray-900">
                 Orders Dashboard
@@ -41,9 +38,6 @@ export default function Orders() {
           >
             <CardHeader className="pb-4 bg-gray-50 rounded-t-lg border-b border-gray-200">
               <CardTitle className="text-xl font-bold flex items-center gap-3">
-                <div className="p-3 rounded-xl bg-blue-50">
-                  <Activity className="h-6 w-6 text-blue-600" />
-                </div>
                 <div className="flex-1">
                   <span className="text-gray-900">Live Orders</span>
                   <p className="text-sm text-gray-600 font-normal">Real-time order management</p>
@@ -70,9 +64,6 @@ export default function Orders() {
           >
             <CardHeader className="pb-4 bg-gray-50 rounded-t-lg border-b border-gray-200">
               <CardTitle className="text-xl font-bold flex items-center gap-3">
-                <div className="p-3 rounded-xl bg-green-50">
-                  <History className="h-6 w-6 text-green-600" />
-                </div>
                 <div className="flex-1">
                   <span className="text-gray-900">Order History</span>
                   <p className="text-sm text-gray-600 font-normal">Completed order records</p>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Clock, History, TrendingUp } from 'lucide-react';
 import { supabase } from '@/lib/supabase/client';
@@ -108,7 +109,7 @@ const OrderStatsCards: React.FC = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
+    <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
       {/* Live Orders Card */}
       <Card 
         className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none"
@@ -131,7 +132,13 @@ const OrderStatsCards: React.FC = () => {
               <p className="text-xs text-gray-500 font-medium">Real-time monitoring</p>
             </div>
             <div className="p-4 rounded-2xl bg-blue-50">
-              <Clock className="h-7 w-7 text-blue-600" />
+              <Image
+                src="/clock.png"
+                alt="Live orders"
+                width={28}
+                height={28}
+                className="h-7 w-7"
+              />
             </div>
           </div>
         </CardContent>
@@ -159,7 +166,13 @@ const OrderStatsCards: React.FC = () => {
               <p className="text-xs text-gray-500 font-medium">Historical data</p>
             </div>
             <div className="p-4 rounded-2xl bg-green-50">
-              <History className="h-7 w-7 text-green-600" />
+              <Image
+                src="/history.png"
+                alt="Order history"
+                width={28}
+                height={28}
+                className="h-7 w-7"
+              />
             </div>
           </div>
         </CardContent>
@@ -167,7 +180,7 @@ const OrderStatsCards: React.FC = () => {
 
       {/* Performance Card */}
       <Card 
-        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none"
+        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none col-span-2 md:col-span-1 lg:col-span-1 mx-auto md:mx-0"
         onClick={() => {
           window.location.href = '/dashboard/analytics';
         }}
@@ -189,7 +202,13 @@ const OrderStatsCards: React.FC = () => {
               <p className="text-xs text-gray-500 font-medium">Live analytics</p>
             </div>
             <div className="p-4 rounded-2xl bg-purple-50">
-              <TrendingUp className="h-7 w-7 text-purple-600" />
+              <Image
+                src="/market-research.png"
+                alt="Performance"
+                width={28}
+                height={28}
+                className="h-7 w-7"
+              />
             </div>
           </div>
         </CardContent>

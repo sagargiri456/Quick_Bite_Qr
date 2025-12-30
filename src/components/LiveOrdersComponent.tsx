@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useState } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -84,7 +85,13 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
         <div className="space-y-1.5 sm:space-y-2">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-blue-50 border border-blue-200">
-              <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600" />
+              <Image
+                src="/clock.png"
+                alt="Live orders"
+                width={20}
+                height={20}
+                className="h-4 w-4 sm:h-5 sm:w-5"
+              />
             </div>
             <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-gray-900">
               Live Orders

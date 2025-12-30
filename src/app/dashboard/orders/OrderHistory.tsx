@@ -1,6 +1,7 @@
 // src/app/dashboard/orderhistory/page.tsx
 
 import React from 'react';
+import Image from 'next/image';
 import { createServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
@@ -82,7 +83,13 @@ export default async function OrderHistoryPage() {
       <div className="mb-10">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-200">
-            <History className="h-5 w-5 text-slate-700" />
+            <Image
+              src="/history.png"
+              alt="Order history"
+              width={20}
+              height={20}
+              className="h-5 w-5"
+            />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 font-sans">
             <span className="bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">
