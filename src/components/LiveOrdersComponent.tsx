@@ -208,7 +208,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 
         <div>
           {filteredOrders && filteredOrders.length > 0 ? (
-             <div className="grid grid-cols-2 sm:grid-cols-1 gap-2">
+              <div className="grid grid-cols-1 gap-2">
                {filteredOrders.map((order) => {
                 const isUpdating = updatingId === order.order.id;
                 const eta = etaChoice[order.order.id] ?? 15;
