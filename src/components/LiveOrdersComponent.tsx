@@ -319,37 +319,37 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 
                       {/* Enhanced Order Actions */}
                       <div className="mt-2 pt-2 border-t border-gray-200">
-                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-1.5">
-                          <Button
-                            size="sm"
-                            variant={order.status === 'Pending' ? 'default' : 'outline'}
-                            className={cn(
-                              "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
-                              order.status === 'Pending' 
-                                ? "bg-indigo-600 hover:bg-indigo-700 text-white border-0" 
-                                : "bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700 disabled:bg-indigo-700 disabled:text-white disabled:border-indigo-700"
-                            )}
-                            disabled={isUpdating || order.status !== 'Pending'}
-                            onClick={() => handleUpdate(order.order.id, 'Confirmed')}
-                          >
-                            {isUpdating && order.status === 'Pending' ? (
-                              <div className="flex items-center gap-2">
-                                <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                Updating...
-                              </div>
-                            ) : (
-                              <div className="flex items-center gap-1.5">
-                                <CheckCircle className="h-3.5 w-3.5" />
-                                <span className="hidden sm:inline">Confirm Order</span>
-                                <span className="sm:hidden">Confirm</span>
-                              </div>
-                            )}
-                          </Button>
-
-                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap items-stretch sm:items-center">
+                          {/* Row 1: Confirm and ETA Select */}
+                          <div className="grid grid-cols-2 gap-1.5 sm:contents">
+                            <Button
+                              size="sm"
+                              variant={order.status === 'Pending' ? 'default' : 'outline'}
+                              className={cn(
+                                "h-8 sm:h-7 text-xs font-semibold transition-colors rounded-md sm:flex-none",
+                                order.status === 'Pending' 
+                                  ? "bg-indigo-600 hover:bg-indigo-700 text-white border-0" 
+                                  : "bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700 disabled:bg-indigo-700 disabled:text-white disabled:border-indigo-700"
+                              )}
+                              disabled={isUpdating || order.status !== 'Pending'}
+                              onClick={() => handleUpdate(order.order.id, 'Confirmed')}
+                            >
+                              {isUpdating && order.status === 'Pending' ? (
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                  <span className="text-xs">Updating...</span>
+                                </div>
+                              ) : (
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <CheckCircle className="h-3.5 w-3.5" />
+                                  <span className="hidden sm:inline">Confirm Order</span>
+                                  <span className="sm:hidden">Confirm</span>
+                                </div>
+                              )}
+                            </Button>
                             <select
                               className={cn(
-                                "h-7 sm:h-7 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-medium text-gray-900 transition-colors flex-1 sm:flex-none",
+                                "h-8 sm:h-7 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-medium text-gray-900 transition-colors sm:flex-none",
                                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary",
                                 "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:text-gray-500",
                                 "hover:border-slate-400"
@@ -364,11 +364,15 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                                 </option>
                               ))}
                             </select>
+                          </div>
+
+                          {/* Row 2: Preparing and Serve */}
+                          <div className="grid grid-cols-2 gap-1.5 sm:contents">
                             <Button
                               size="sm"
                               variant={order.status === 'Preparing' ? 'default' : 'outline'}
                               className={cn(
-                                "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
+                                "h-8 sm:h-7 text-xs font-semibold transition-colors rounded-md sm:flex-none",
                                 order.status === 'Preparing' 
                                   ? "bg-purple-600 hover:bg-purple-700 text-white border-0" 
                                   : "bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-700 disabled:bg-purple-700 disabled:text-white disabled:border-purple-700"
@@ -377,50 +381,50 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                               onClick={() => handleUpdate(order.order.id, 'Preparing', eta)}
                             >
                               {isUpdating && order.status === 'Confirmed' ? (
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center justify-center gap-1.5">
                                   <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                  Updating...
+                                  <span className="text-xs">Updating...</span>
                                 </div>
                               ) : (
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex items-center justify-center gap-1.5">
                                   <ChefHat className="h-3.5 w-3.5" />
                                   <span className="hidden sm:inline">Start Preparing ({eta}m)</span>
-                                  <span className="sm:hidden">Preparing ({eta}m)</span>
+                                  <span className="sm:hidden">Preparing</span>
+                                </div>
+                              )}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant={order.status === 'Serve' ? 'default' : 'outline'}
+                              className={cn(
+                                "h-8 sm:h-7 text-xs font-semibold transition-colors rounded-md sm:flex-none",
+                                order.status === 'Serve' 
+                                  ? "bg-emerald-600 hover:bg-emerald-700 text-white border-0" 
+                                  : "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-700 disabled:bg-emerald-700 disabled:text-white disabled:border-emerald-700"
+                              )}
+                              disabled={isUpdating || order.status !== 'Preparing'}
+                              onClick={() => handleUpdate(order.order.id, 'Serve')}
+                            >
+                              {isUpdating ? (
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                  <span className="text-xs">Updating...</span>
+                                </div>
+                              ) : (
+                                <div className="flex items-center justify-center gap-1.5">
+                                  <Package className="h-3.5 w-3.5" />
+                                  <span className="hidden sm:inline">Mark as Serve</span>
+                                  <span className="sm:hidden">Serve</span>
                                 </div>
                               )}
                             </Button>
                           </div>
 
-                          <Button
-                            size="sm"
-                            variant={order.status === 'Serve' ? 'default' : 'outline'}
-                            className={cn(
-                              "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
-                              order.status === 'Serve' 
-                                ? "bg-emerald-600 hover:bg-emerald-700 text-white border-0" 
-                                : "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-700 disabled:bg-emerald-700 disabled:text-white disabled:border-emerald-700"
-                            )}
-                            disabled={isUpdating || order.status !== 'Preparing'}
-                            onClick={() => handleUpdate(order.order.id, 'Serve')}
-                          >
-                            {isUpdating ? (
-                              <div className="flex items-center gap-2">
-                                <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                                Updating...
-                              </div>
-                            ) : (
-                              <div className="flex items-center gap-1.5">
-                                <Package className="h-3.5 w-3.5" />
-                                <span className="hidden sm:inline">Mark as Serve</span>
-                                <span className="sm:hidden">Serve</span>
-                              </div>
-                            )}
-                          </Button>
-
+                          {/* Row 3: Cancel (full width on mobile) */}
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-7 sm:h-7 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-colors rounded-md flex-1 sm:flex-none sm:ml-auto disabled:bg-rose-700 disabled:text-white disabled:border-rose-700"
+                            className="h-8 sm:h-7 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-colors rounded-md sm:flex-none sm:ml-auto disabled:bg-rose-700 disabled:text-white disabled:border-rose-700 w-full sm:w-auto"
                             disabled={isUpdating || order.status === 'Serve' || order.status === 'Cancelled'}
                             onClick={() => {
                               if (confirm('Are you sure you want to cancel this order?')) {
@@ -429,15 +433,15 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                             }}
                           >
                             {order.status === 'Cancelled' ? (
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex items-center justify-center gap-1.5">
                                 <XCircle className="h-3.5 w-3.5" />
                                 Cancelled
                               </div>
                             ) : (
-                              <div className="flex items-center gap-1.5">
+                              <div className="flex items-center justify-center gap-1.5">
                                 <XCircle className="h-3.5 w-3.5" />
                                 <span className="hidden sm:inline">Cancel Order</span>
-                                <span className="sm:hidden">Cancel</span>
+                                <span className="sm:hidden">Cancel Order</span>
                               </div>
                             )}
                           </Button>
