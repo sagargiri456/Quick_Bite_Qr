@@ -1526,10 +1526,6 @@ export default function Home() {
             className="mt-16 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-8 lg:p-12 border border-purple-100"
           >
             <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                <ShieldCheck className="w-8 h-8 text-white" />
-              </div>
-              
               <h3 className="text-2xl font-bold text-slate-900 mb-4">
                 Still have questions?
               </h3>
