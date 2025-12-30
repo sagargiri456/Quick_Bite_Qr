@@ -80,21 +80,21 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
   return (
     <div className="w-full">
       {/* Enhanced Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-        <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-blue-50 border border-blue-200">
-              <Clock className="h-5 w-5 text-blue-600" />
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
+        <div className="space-y-1.5 sm:space-y-2">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-blue-50 border border-blue-200">
+              <Clock className="h-4 w-4 sm:h-5 sm:w-5 text-blue-600" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900">
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-gray-900">
               Live Orders
-              <span className="text-2xl text-green-500 font-light mx-2">•</span>
-              <span className="text-gray-500 font-medium text-sm">
+              <span className="text-lg sm:text-2xl text-green-500 font-light mx-1 sm:mx-2">•</span>
+              <span className="text-gray-500 font-medium text-xs sm:text-sm">
                 Real-time Updates
               </span>
             </h1>
           </div>
-          <p className="text-sm text-gray-600 ml-11">
+          <p className="text-xs sm:text-sm text-gray-600 ml-8 sm:ml-11">
             Manage and track all incoming orders in real-time
           </p>
         </div>
@@ -111,139 +111,139 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
       </div>
 
       {errorMsg && (
-        <div className="mb-6 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive flex items-start gap-3">
-          <AlertTriangle className="h-5 w-5 mt-0.5 flex-shrink-0" />
+        <div className="mb-4 sm:mb-6 rounded-lg border border-destructive/30 bg-destructive/5 p-3 sm:p-4 text-xs sm:text-sm text-destructive flex items-start gap-2 sm:gap-3">
+          <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 mt-0.5 flex-shrink-0" />
           <div>
-            <p className="font-medium">Something went wrong</p>
-            <p className="text-sm opacity-90">{errorMsg}</p>
+            <p className="font-medium text-xs sm:text-sm">Something went wrong</p>
+            <p className="text-xs sm:text-sm opacity-90">{errorMsg}</p>
           </div>
         </div>
       )}
 
       {/* Enhanced Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4 mb-6 sm:mb-8">
         <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
-          <CardHeader className="pb-2 p-3">
-            <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 bg-gray-50">
-                <Package className="h-4 w-4 text-gray-600" />
+          <CardHeader className="pb-1.5 sm:pb-2 p-2 sm:p-3">
+            <CardTitle className="text-xs sm:text-sm font-semibold text-gray-600 flex items-center gap-1.5 sm:gap-2">
+              <div className="p-1 sm:p-1.5 bg-gray-50">
+                <Package className="h-3 w-3 sm:h-4 sm:w-4 text-gray-600" />
               </div>
-              Total Orders
+              <span className="truncate">Total Orders</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-3 pt-0">
-            <div className="text-2xl font-bold text-gray-900">
+          <CardContent className="p-2 sm:p-3 pt-0">
+            <div className="text-lg sm:text-2xl font-bold text-gray-900">
               {liveOrders?.length || 0}
             </div>
-            <p className="text-sm text-gray-500 mt-2">All time orders</p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1 sm:mt-2">All time orders</p>
           </CardContent>
         </Card>
         
         <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
-          <CardHeader className="pb-2 p-3">
-            <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 bg-yellow-50">
-                <Clock className="h-4 w-4 text-yellow-600" />
+          <CardHeader className="pb-1.5 sm:pb-2 p-2 sm:p-3">
+            <CardTitle className="text-xs sm:text-sm font-semibold text-gray-600 flex items-center gap-1.5 sm:gap-2">
+              <div className="p-1 sm:p-1.5 bg-yellow-50">
+                <Clock className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-600" />
               </div>
-              Pending
+              <span className="truncate">Pending</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-3 pt-0">
-            <div className="text-2xl font-bold text-yellow-600">
+          <CardContent className="p-2 sm:p-3 pt-0">
+            <div className="text-lg sm:text-2xl font-bold text-yellow-600">
               {liveOrders?.filter(o => o.status === 'Pending').length || 0}
             </div>
-            <p className="text-sm text-gray-500 mt-2">Awaiting confirmation</p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1 sm:mt-2">Awaiting confirmation</p>
           </CardContent>
         </Card>
         
-        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none">
-          <CardHeader className="pb-2 p-3">
-            <CardTitle className="text-sm font-semibold text-gray-600 flex items-center gap-2">
-              <div className="p-1.5 bg-green-50">
-                <CreditCard className="h-4 w-4 text-green-600" />
+        <Card className="group bg-white border border-gray-200 hover:shadow-md transition-all duration-300 rounded-none col-span-2 sm:col-span-1 lg:col-span-1">
+          <CardHeader className="pb-1.5 sm:pb-2 p-2 sm:p-3">
+            <CardTitle className="text-xs sm:text-sm font-semibold text-gray-600 flex items-center gap-1.5 sm:gap-2">
+              <div className="p-1 sm:p-1.5 bg-green-50">
+                <CreditCard className="h-3 w-3 sm:h-4 sm:w-4 text-green-600" />
               </div>
-              Total Value
+              <span className="truncate">Total Value</span>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-3 pt-0">
-            <div className="text-2xl font-bold text-green-600">
+          <CardContent className="p-2 sm:p-3 pt-0">
+            <div className="text-lg sm:text-2xl font-bold text-green-600">
               ₹{getTotalPrice(liveOrders).toFixed(2)}
             </div>
-            <p className="text-sm text-gray-500 mt-2">Total revenue</p>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1 sm:mt-2">Total revenue</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Enhanced Tabs */}
       <Tabs value={activeStatus} onValueChange={(v)=>setActiveStatus(v as OrderItemStatus|'All')} className="w-full">
-        <TabsList className="w-full flex overflow-x-auto mb-8 sm:mb-10 bg-slate-50 p-1.5 rounded-xl border border-slate-200 shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-          <TabsTrigger value="All" className="px-5 py-2.5 min-w-[70px] sm:min-w-[90px] data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
+        <TabsList className="w-full flex overflow-x-auto mb-6 sm:mb-10 bg-slate-50 p-1 sm:p-1.5 rounded-lg sm:rounded-xl border border-slate-200 shadow-sm [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <TabsTrigger value="All" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[60px] sm:min-w-[90px] data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
             <span className="truncate">All</span>
           </TabsTrigger>
-          <TabsTrigger value="Pending" className="px-5 py-2.5 min-w-[90px] sm:min-w-[110px] data-[state=active]:bg-orange-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              <span className="truncate">Pending</span>
+          <TabsTrigger value="Pending" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[75px] sm:min-w-[110px] data-[state=active]:bg-orange-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-orange-500" />
+              <span className="truncate text-orange-500">Pending</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Confirmed" className="px-5 py-2.5 min-w-[100px] sm:min-w-[120px] data-[state=active]:bg-cyan-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
-            <span className="flex items-center gap-2">
-              <CheckCircle className="h-4 w-4" />
-              <span className="truncate">Confirmed</span>
+          <TabsTrigger value="Confirmed" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[85px] sm:min-w-[120px] data-[state=active]:bg-cyan-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <CheckCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-cyan-800" />
+              <span className="truncate text-cyan-800">Confirmed</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Preparing" className="px-5 py-2.5 min-w-[110px] sm:min-w-[130px] data-[state=active]:bg-pink-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
-            <span className="flex items-center gap-2">
-              <ChefHat className="h-4 w-4" />
-              <span className="truncate">Preparing</span>
+          <TabsTrigger value="Preparing" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[95px] sm:min-w-[130px] data-[state=active]:bg-pink-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <ChefHat className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-violet-500" />
+              <span className="truncate text-violet-500">Preparing</span>
             </span>
           </TabsTrigger>
-          <TabsTrigger value="Serve" className="px-5 py-2.5 min-w-[80px] sm:min-w-[100px] data-[state=active]:bg-teal-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-lg text-sm h-10 shadow-sm data-[state=active]:shadow-md">
-            <span className="flex items-center gap-2">
-              <Package className="h-4 w-4" />
-              <span className="truncate">Serve</span>
+          <TabsTrigger value="Serve" className="px-3 sm:px-5 py-2 sm:py-2.5 min-w-[70px] sm:min-w-[100px] data-[state=active]:bg-teal-500 data-[state=active]:text-white data-[state=inactive]:bg-transparent data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-100 data-[state=inactive]:hover:text-slate-800 font-semibold transition-all duration-300 rounded-md sm:rounded-lg text-xs sm:text-sm h-9 sm:h-10 shadow-sm data-[state=active]:shadow-md">
+            <span className="flex items-center gap-1.5 sm:gap-2">
+              <Package className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-teal-500" />
+              <span className="truncate text-teal-500">Serve</span>
             </span>
           </TabsTrigger>
         </TabsList>
 
         <div>
           {filteredOrders && filteredOrders.length > 0 ? (
-            <div className="space-y-4">
+            <div className="space-y-2">
               {filteredOrders.map((order) => {
                 const isUpdating = updatingId === order.order.id;
                 const eta = etaChoice[order.order.id] ?? 15;
                 return (
                   <Card key={order.id} className="group overflow-hidden border border-gray-200 bg-white hover:shadow-lg transition-all duration-300 relative">
                     <div className={cn(
-                      "absolute top-0 left-0 h-2 w-full rounded-t-lg",
+                      "absolute top-0 left-0 h-0.5 w-full rounded-t-lg",
                       order.status === 'Pending' ? 'bg-amber-500' : 
                       order.status === 'Confirmed' ? 'bg-slate-500' :
                       order.status === 'Preparing' ? 'bg-purple-500' :
                       order.status === 'Serve' ? 'bg-emerald-500' : 'bg-red-500'
                     )} />
                     
-                    <CardHeader className="pb-3 sm:pb-4 relative z-10">
-                      <div className="flex flex-col gap-3 sm:gap-4">
+                    <CardHeader className="pb-1.5 p-2 relative z-10">
+                      <div className="flex flex-col gap-1.5">
                         {/* Order ID and Status Row */}
-                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 sm:gap-4">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <Badge variant="outline" className="font-mono text-xs bg-gray-100 border-gray-300 text-gray-700">
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1.5">
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <Badge variant="outline" className="font-mono text-xs bg-gray-100 border-gray-300 text-gray-700 px-1.5 py-0.5">
                               #{order.order.id.slice(-6)}
                             </Badge>
                             <Link
                               href={`/restaurant/${order.order.restaurant.name.toLowerCase().replace(/\s+/g, '-')}/orders/${order.order.track_code}`}
-                              className="text-sm font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1 transition-colors"
+                              className="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-0.5 transition-colors"
                               target="_blank"
                             >
                               <span className="hidden sm:inline">Order</span> #{order.order.track_code}
-                              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-1">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-0.5">
                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                 <polyline points="15 3 21 3 21 9"></polyline>
                                 <line x1="10" y1="14" x2="21" y2="3"></line>
                               </svg>
                             </Link>
                             {order.order.table_number && (
-                              <Badge variant="outline" className="text-xs bg-blue-50 border-blue-200 text-blue-700">
+                              <Badge variant="outline" className="text-xs bg-blue-50 border-blue-200 text-blue-700 px-1.5 py-0.5">
                                 <span className="hidden sm:inline">Table </span>#{order.order.table_number}
                               </Badge>
                             )}
@@ -251,7 +251,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                           <Badge 
                             variant={getStatusVariant(order.status)} 
                             className={cn(
-                              "px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-semibold flex-shrink-0 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-fit",
+                              "px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-semibold flex-shrink-0 rounded-full shadow-sm hover:shadow-md transition-all duration-300 w-fit",
                               order.status === 'Pending' && 'bg-amber-100 text-amber-800 border border-amber-200',
                               order.status === 'Confirmed' && 'bg-slate-100 text-slate-800 border border-slate-200',
                               order.status === 'Preparing' && 'bg-purple-100 text-purple-800 border border-purple-200',
@@ -260,7 +260,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                               "group-hover:scale-105"
                             )}
                           >
-                            <span className="flex items-center gap-1.5 sm:gap-2">
+                            <span className="flex items-center gap-1">
                               {getStatusIcon(order.status)}
                               {order.status}
                             </span>
@@ -268,63 +268,63 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                         </div>
                         
                         {/* Restaurant and Payment Info Row */}
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-sm text-gray-600">
-                          <span className="flex items-center gap-1.5 font-medium">
-                            <Utensils className="h-3.5 w-3.5" />
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 text-xs text-gray-600">
+                          <span className="flex items-center gap-1 font-medium">
+                            <Utensils className="h-3 w-3" />
                             {order.order.restaurant.name}
                           </span>
-                          <span className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></span>
+                          <span className="hidden sm:block w-0.5 h-0.5 bg-gray-400 rounded-full"></span>
                           <span className="font-mono text-xs">{formatDate(order.created_at)}</span>
-                          <span className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></span>
-                          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-semibold w-fit bg-blue-100 text-blue-800 border border-blue-200">
+                          <span className="hidden sm:block w-0.5 h-0.5 bg-gray-400 rounded-full"></span>
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-xs font-semibold w-fit bg-blue-100 text-blue-800 border border-blue-200">
                             Pay on Table
                           </span>
                         </div>
                       </div>
                     </CardHeader>
                     
-                    <Separator className="my-2" />
+                    <Separator className="my-1" />
                     
-                    <CardContent className="pt-4 sm:pt-6 pb-4">
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
-                        <div className="space-y-3 flex-1">
-                          <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-gray-50">
-                              <Utensils className="h-4 w-4 text-gray-600" />
+                    <CardContent className="pt-2 pb-2 p-2">
+                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                        <div className="space-y-1.5 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <div className="p-1 rounded-lg bg-gray-50">
+                              <Utensils className="h-3 w-3 text-gray-600" />
                             </div>
-                            <h3 className="font-bold text-lg sm:text-xl text-gray-900">
+                            <h3 className="font-bold text-sm sm:text-base text-gray-900">
                               {order.menu_item?.name}
                             </h3>
                           </div>
-                          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm">
-                            <span className="flex items-center gap-2 font-semibold text-gray-700 bg-gray-100 px-3 py-1.5 rounded-full w-fit">
-                              <span className="w-2 h-2 bg-gray-500 rounded-full"></span>
+                          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 text-xs">
+                            <span className="flex items-center gap-1 font-semibold text-gray-700 bg-gray-100 px-2 py-0.5 rounded-full w-fit">
+                              <span className="w-1 h-1 bg-gray-500 rounded-full"></span>
                               Qty: {order.quantity}
                             </span>
-                            <span className="hidden sm:block w-1 h-1 bg-gray-400 rounded-full"></span>
-                            <span className="font-mono text-gray-600 bg-gray-50 px-3 py-1.5 rounded-full w-fit">
+                            <span className="hidden sm:block w-0.5 h-0.5 bg-gray-400 rounded-full"></span>
+                            <span className="font-mono text-gray-600 bg-gray-50 px-2 py-0.5 rounded-full w-fit">
                               ₹{order.price.toFixed(2)} each
                             </span>
                           </div>
                         </div>
                         <div className="text-left sm:text-right">
-                          <div className="bg-gray-50 p-3 sm:p-4 rounded-xl border border-gray-200">
-                            <p className="text-2xl sm:text-3xl font-bold text-gray-900">
+                          <div className="bg-gray-50 p-2 rounded-lg border border-gray-200">
+                            <p className="text-lg sm:text-xl font-bold text-gray-900">
                               ₹{(order.price * order.quantity).toFixed(2)}
                             </p>
-                            <p className="text-xs text-gray-600 mt-1 font-medium">Total amount</p>
+                            <p className="text-xs text-gray-600 mt-0.5 font-medium">Total amount</p>
                           </div>
                         </div>
                       </div>
 
                       {/* Enhanced Order Actions */}
-                      <div className="mt-4 sm:mt-6 pt-4 border-t border-gray-200">
-                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
+                      <div className="mt-2 pt-2 border-t border-gray-200">
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-1.5">
                           <Button
                             size="sm"
                             variant={order.status === 'Pending' ? 'default' : 'outline'}
                             className={cn(
-                              "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                              "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
                               order.status === 'Pending' 
                                 ? "bg-indigo-600 hover:bg-indigo-700 text-white border-0" 
                                 : "bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-700 disabled:bg-indigo-700 disabled:text-white disabled:border-indigo-700"
@@ -346,10 +346,10 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                             )}
                           </Button>
 
-                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2">
+                          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
                             <select
                               className={cn(
-                                "h-10 sm:h-9 rounded-lg border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-gray-900 transition-colors flex-1 sm:flex-none",
+                                "h-7 sm:h-7 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-medium text-gray-900 transition-colors flex-1 sm:flex-none",
                                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary",
                                 "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-100 disabled:text-gray-500",
                                 "hover:border-slate-400"
@@ -368,7 +368,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                               size="sm"
                               variant={order.status === 'Preparing' ? 'default' : 'outline'}
                               className={cn(
-                                "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                                "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
                                 order.status === 'Preparing' 
                                   ? "bg-purple-600 hover:bg-purple-700 text-white border-0" 
                                   : "bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-700 disabled:bg-purple-700 disabled:text-white disabled:border-purple-700"
@@ -395,7 +395,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                             size="sm"
                             variant={order.status === 'Serve' ? 'default' : 'outline'}
                             className={cn(
-                              "h-10 sm:h-9 text-xs font-semibold transition-colors rounded-lg flex-1 sm:flex-none",
+                              "h-7 sm:h-7 text-xs font-semibold transition-colors rounded-md flex-1 sm:flex-none",
                               order.status === 'Serve' 
                                 ? "bg-emerald-600 hover:bg-emerald-700 text-white border-0" 
                                 : "bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-700 disabled:bg-emerald-700 disabled:text-white disabled:border-emerald-700"
@@ -420,7 +420,7 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-10 sm:h-9 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-colors rounded-lg flex-1 sm:flex-none sm:ml-auto disabled:bg-rose-700 disabled:text-white disabled:border-rose-700"
+                            className="h-7 sm:h-7 text-xs font-semibold bg-rose-50 hover:bg-rose-100 border-rose-200 hover:border-rose-300 text-rose-700 transition-colors rounded-md flex-1 sm:flex-none sm:ml-auto disabled:bg-rose-700 disabled:text-white disabled:border-rose-700"
                             disabled={isUpdating || order.status === 'Serve' || order.status === 'Cancelled'}
                             onClick={() => {
                               if (confirm('Are you sure you want to cancel this order?')) {
@@ -444,23 +444,23 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                         </div>
                       </div>
                     </CardContent>
-                    <CardFooter className="bg-gray-50 py-4 px-6 border-t border-gray-200">
+                    <CardFooter className="bg-gray-50 py-1.5 px-3 border-t border-gray-200">
                       <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-3">
-                          <div className="flex items-center gap-2">
-                            <Clock className="h-3 w-3 text-gray-500" />
+                        <div className="flex items-center gap-1.5">
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-2.5 w-2.5 text-gray-500" />
                             <p className="text-xs text-gray-600 font-medium">
                               Last updated: {new Date().toLocaleTimeString()}
                             </p>
                           </div>
-                          <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-                          <div className="flex items-center gap-1">
-                            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                          <div className="w-0.5 h-0.5 bg-gray-300 rounded-full"></div>
+                          <div className="flex items-center gap-0.5">
+                            <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
                             <span className="text-xs text-green-600 font-semibold">Live</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                        <div className="flex items-center gap-1.5">
+                          <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
                           <span className="text-xs text-gray-500 font-medium">#{order.order.id.slice(-4)}</span>
                         </div>
                       </div>

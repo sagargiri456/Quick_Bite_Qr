@@ -111,7 +111,7 @@ const OrderStatsCards: React.FC = () => {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-8">
       {/* Live Orders Card */}
       <Card 
-        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none"
         onClick={() => {
           const liveOrdersSection = document.getElementById('live-orders-section');
           liveOrdersSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -139,7 +139,7 @@ const OrderStatsCards: React.FC = () => {
 
       {/* Order History Card */}
       <Card 
-        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none"
         onClick={() => {
           const orderHistorySection = document.getElementById('order-history-section');
           orderHistorySection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -167,7 +167,7 @@ const OrderStatsCards: React.FC = () => {
 
       {/* Performance Card */}
       <Card 
-        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+        className="group bg-white/90 backdrop-blur-md border border-slate-200 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer rounded-none"
         onClick={() => {
           window.location.href = '/dashboard/analytics';
         }}

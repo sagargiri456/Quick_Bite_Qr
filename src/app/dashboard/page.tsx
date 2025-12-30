@@ -31,13 +31,13 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-blue-50/30 to-purple-50/30">
       {/* Hero / Banner Section */}
-      <div className="relative overflow-hidden rounded-xl mb-4 lg:mb-4">
+      <div className="relative overflow-hidden rounded-lg sm:rounded-xl mb-3 sm:mb-4 lg:mb-4">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900/80 via-purple-900/60 to-indigo-900/40 z-10"></div>
-        <div className="relative z-20 p-4 sm:p-6 lg:p-6 text-white">
-          <h1 className="text-2xl sm:text-3xl lg:text-2xl font-bold">
+        <div className="relative z-20 p-3 sm:p-6 lg:p-6 text-white">
+          <h1 className="text-xl sm:text-3xl lg:text-2xl font-bold leading-tight sm:leading-normal">
             Welcome to QuickBite QR Dashboard
           </h1>
-          <p className="mt-2 text-base sm:text-lg lg:text-sm opacity-80">
+          <p className="mt-1.5 sm:mt-2 text-sm sm:text-lg lg:text-sm opacity-80 leading-relaxed sm:leading-normal">
             Manage your restaurant tables, menu, and live orders in one place.
           </p>
         </div>
