@@ -208,8 +208,8 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
 
         <div>
           {filteredOrders && filteredOrders.length > 0 ? (
-            <div className="space-y-2">
-              {filteredOrders.map((order) => {
+             <div className="grid grid-cols-2 sm:grid-cols-1 gap-2">
+               {filteredOrders.map((order) => {
                 const isUpdating = updatingId === order.order.id;
                 const eta = etaChoice[order.order.id] ?? 15;
                 return (
@@ -445,25 +445,29 @@ const LiveOrdersComponent: React.FC<LiveOrdersComponentProps> = ({
                       </div>
                     </CardContent>
                     <CardFooter className="bg-gray-50 py-1.5 px-3 border-t border-gray-200">
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-1.5">
-                          <div className="flex items-center gap-1">
-                            <Clock className="h-2.5 w-2.5 text-gray-500" />
-                            <p className="text-xs text-gray-600 font-medium">
-                              Last updated: {new Date().toLocaleTimeString()}
-                            </p>
-                          </div>
-                          <div className="w-0.5 h-0.5 bg-gray-300 rounded-full"></div>
-                          <div className="flex items-center gap-0.5">
-                            <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
-                            <span className="text-xs text-green-600 font-semibold">Live</span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
-                          <span className="text-xs text-gray-500 font-medium">#{order.order.id.slice(-4)}</span>
-                        </div>
-                      </div>
+                       <div className="flex items-center justify-between w-full">
+                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1.5">
+                           <div className="flex items-center gap-1">
+                             <Clock className="h-2.5 w-2.5 text-gray-500" />
+                             <p className="text-xs text-gray-600 font-medium">
+                               Last updated: {new Date().toLocaleTimeString()}
+                             </p>
+                           </div>
+                           <div className="w-0.5 h-0.5 bg-gray-300 rounded-full"></div>
+                            <div className="flex items-center gap-0.5">
+                              <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                              <span className="text-xs text-green-600 font-semibold">Live</span>
+                              <div className="sm:hidden flex items-center gap-0.5 ml-2">
+                                <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                                <span className="text-xs text-gray-500 font-medium">#{order.order.id.slice(-4)}</span>
+                              </div>
+                            </div>
+                         </div>
+                         <div className="hidden sm:flex items-center gap-1.5">
+                           <div className="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                           <span className="text-xs text-gray-500 font-medium">#{order.order.id.slice(-4)}</span>
+                         </div>
+                       </div>
                     </CardFooter>
                   </Card>
                 );
